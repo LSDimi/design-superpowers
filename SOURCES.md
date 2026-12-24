@@ -18,7 +18,7 @@ This repository's knowledge files and data restate widely published design princ
 - **Brand equity model** — David Aaker. **Brand Identity Prism** — Jean-Noël Kapferer. **Brand archetypes** — Jungian archetype system as popularized in brand practice.
 - **Design-system principle sets** referenced comparatively as published: Adobe Spectrum, Microsoft Fluent, Material Design (Google), and design principles published by Lyft Design.
 - **Identity-practice positioning** (practice-philosophy table): factual characterizations of how Pentagram, Landor, Mucho, Siegel+Gale, Wolff Olins, and COLLINS publicly describe their own practices.
-- **Style and trend research** — synthesized from publicly available 2025–26 design publications and verified against multiple sources at time of writing; per-claim source URLs are retained in `docs/superpowers/` research notes.
+- **Style and trend research** — synthesized from publicly available 2025–26 design publications and verified against multiple sources at time of writing.
 
 ## Corrections
 

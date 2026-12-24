@@ -1,6 +1,6 @@
 # Motion (L2)
 
-> Loaded by /design-review Motion Reviewer, /creative Layout Strategist. Covers motion purpose, timing standards, easing, physics, performance, and accessibility.
+> Loaded by /design-review Motion Reviewer. Covers motion purpose, timing standards, easing, physics, performance, and accessibility.
 
 ## Motion Purpose Priority
 
@@ -107,14 +107,22 @@ Implementation nuances that separate smooth motion from janky motion. Apply when
 **`prefers-reduced-motion`** — respect it, always.
 
 ```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+/* Default: opacity only. Movement is added for users who have not asked to reduce it. */
+.panel { animation: fade-in 200ms ease-out; }
+.spinner-icon { animation: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel { animation: slide-in 300ms cubic-bezier(0, 0, 0.2, 1); }
+  .spinner-icon { animation: spin 1s linear infinite; }
 }
 ```
+
+| Motion | Reduced-motion fallback |
+|--------|-------------------------|
+| Slide, scale, zoom (modals, drawers, page transitions) | Opacity crossfade |
+| Loading spinner | Static icon with visible "Loading" text |
+| Feedback (success, error) | Instant icon, text or colour change |
+| Parallax, scroll-driven, decorative | No motion; show the end state |
 
 Do not simply remove motion — some P1/P2 motion (like loading spinners and feedback indicators) should be replaced with an equivalent non-animated signal (text, icon, color change).
 
@@ -132,4 +140,4 @@ Do not simply remove motion — some P1/P2 motion (like loading spinners and fee
 | **Long durations for common actions** | Every click feels slow; users wait | Keep P1 feedback at ≤200ms; P3 orientation at ≤300ms |
 | **Bounce on every interaction** | Playful becomes annoying at high frequency | Reserve spring with overshoot (wobbly) for first-encounter moments only |
 | **Simultaneous multi-element entrance** | Visual noise; nothing lands | Stagger by 30–50ms max; cap at 5 staggered elements |
-| **Ignoring `prefers-reduced-motion`** | Vestibular disorder users experience nausea | Implement the CSS override; test with macOS Reduce Motion enabled |
+| **Ignoring `prefers-reduced-motion`** | Vestibular disorder users experience nausea | Add a fallback for each moving element; test with macOS Reduce Motion enabled |

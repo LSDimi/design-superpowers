@@ -34,7 +34,7 @@ Always announce the detected level before routing.
 | Trigger | Sub-Agent |
 |---------|-----------|
 | "publish", "release", "cascade", "ship" | Publisher |
-| "adoption", "usage", "metrics", "report", "analytics", "Monday report" | Analytics Reporter |
+| "adoption", "usage", "metrics", "report", "analytics", "weekly report" | Analytics Reporter |
 | "document", "uspec", "property table", "demo area", "spec", "generate docs" | Documentation Generator |
 | "health", "drift", "detached", "audit", "compliance check", "lint" | Health Monitor |
 
@@ -84,15 +84,17 @@ Two common multi-sub-agent chains:
    `Foundations → Components → Patterns (L1) → Squad Patterns (L2) → Final files`
    Map the artifact to its cascade level. List all dependent artifacts at each downstream level.
 
-3. **Execute cascade level by level**:
+3. **Get approval**: Show the Publish Plan (format below) with the cascade map, then stop. Publish to a library only after the user says yes.
+
+4. **Execute cascade level by level**:
    - Publish the current artifact at its level
    - For each downstream level: update dependents with upstream changes → QA (governance checklist) → publish only after QA passes
    - NEVER publish a dependent before its upstream is published and QA'd
    - If QA fails at any level: stop the cascade, create a blocking note, fix before continuing
 
-4. **Changelog**: Write cascading changelog entries for all affected artifacts in the standard format from `governance.md`.
+5. **Changelog**: Write cascading changelog entries for all affected artifacts in the standard format from `governance.md`.
 
-5. **Shortcut**: Update all related tickets with status + version tags.
+6. **Shortcut**: Update all related tickets with status + version tags.
 
 ### Output format
 
@@ -135,7 +137,7 @@ Level 3 — Patterns: <list>
 
 ### Workflow
 
-1. **Data source**: At L3, reference `output/latest_library_instances.csv` or ask user to run `FIGMA_TOKEN=xxx npm run build`. At L2, ask user to provide usage data (CSV, spreadsheet, or manual estimates).
+1. **Data source**: At L3, reference `output/latest_library_instances.csv` or ask user to run `npm run build` (the project's own analytics pipeline, not shipped with this plugin) with its token already configured; never paste tokens into chat. If the project has no such pipeline, count usage with grep in the codebase or PluginOS `find_instances` (current page only), and state what was not covered. At L2, ask user to provide usage data (CSV, spreadsheet, or manual estimates).
 2. **Adoption rate**: Calculate DS component instances vs. non-DS instances per team. Key metric: `ds_instances / (ds_instances + non_ds_instances) × 100 = adoption %`.
 3. **Trend analysis**: Compare against prior period if data available. Flag regressions (teams moving away from the DS) and bright spots (teams increasing adoption).
 4. **Component breakdown**: Top 10 most used components. Top 5 least used (flag for deprecation consideration).
@@ -184,19 +186,19 @@ Overall adoption: X%  (↑/↓ from last period: Y%)
 ### Workflow
 
 1. **Fetch the component**: If a Figma file key is available, retrieve the component structure and existing properties via the configured Figma adapter (see `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`). If not, work from user-provided description.
-2. **Apply uSpec templates** from `documentation.md`:
+2. **Pick the format** from `governance.docs.tool` in `.ds-context.md`; if unset or `none`, write plain markdown. Use the headings below, and apply uSpec templates from `documentation.md` only when the value is `uspec`:
    - **API spec** — all props, types, defaults, descriptions
    - **Anatomy** — component parts labeled with names and roles
-   - **Component properties** — variant matrix with Prostar-compatible format
+   - **Component properties** — variant matrix (Prostar-compatible format when `governance.docs.tool` is `uspec`)
    - Add color annotation, structure spec, screen reader spec, motion spec as requested
-3. **Property table**: Generate in Prostar-compatible format — name, type, default, description, example. Flag any props that are undocumented or have unclear defaults.
+3. **Property table**: Generate as a markdown table (Prostar-compatible when `governance.docs.tool` is `uspec`) — name, type, default, description, example. Flag any props that are undocumented or have unclear defaults.
 4. **Demo area structure**: Overview → Usage guidance → Variants grid → States → Accessibility notes → Do/Don't examples. Confirm the structure with user before writing.
 5. **Coverage check**: Run the documentation coverage checklist from `documentation.md` — flag any missing sections.
 6. **Anti-pattern check**: No undocumented props, no missing "when to use", no examples without context.
 
 ### Output format
 
-Documentation output follows uSpec format from `documentation.md`. Deliver as structured markdown sections the user can paste into Figma or a documentation platform. Confirm with user before finalizing.
+Documentation output follows the `governance.docs.tool` format (default: markdown; uSpec format from `documentation.md` when `uspec`). Deliver as structured markdown sections the user can paste into Figma or a documentation platform. Confirm with user before finalizing.
 
 ```
 ## Documentation — <ComponentName>
@@ -240,8 +242,8 @@ Documentation output follows uSpec format from `documentation.md`. Deliver as st
 ### Workflow
 
 1. **L3 path**:
-   - Read lint results via configured Figma adapter (PluginOS: `run_operation("lint_styles")` + `run_operation("lint_detached")`)
-   - Read audit results via configured Figma adapter (PluginOS: `run_operation("lint_naming")`)
+   - Read lint results via configured Figma adapter (PluginOS: `run_operation("lint_styles", {scope: "page"})` + `run_operation("lint_detached", {scope: "page"})`)
+   - Read audit results via configured Figma adapter (PluginOS: `run_operation("lint_naming", {scope: "page"})`)
    - Parse results: group violations by rule type (fill, stroke, spacing, textStyle, instanceOverride, naming — see `${CLAUDE_PLUGIN_ROOT}/skills/ds-producer/SKILL.md` for full rule table).
    - Classify each finding by severity: P0 (lint violation blocking publish), P1 (deviation from governance), P2 (minor inconsistency), P3 (cosmetic/naming).
 

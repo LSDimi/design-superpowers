@@ -1,8 +1,8 @@
 # Accessibility (L2)
 
-> Loaded by /design-review A11y Auditor. Reference standard: WCAG 2.1 Level AA.
+> Loaded by /design-review A11y Auditor. Reference standard: WCAG 2.1 Level AA, plus 2.4.11 and 2.5.8 from WCAG 2.2.
 
-## WCAG 2.1 AA Checklist (by POUR)
+## WCAG 2.1 AA Checklist (partial, by POUR)
 
 ### Perceivable
 
@@ -34,9 +34,10 @@
 | Focus order | 2.4.3 | Focus order preserves meaning and operability | DOM order doesn't match visual order |
 | Link purpose | 2.4.4 | Link purpose is determinable from link text or context | "Click here" or "Read more" links |
 | Visible focus | 2.4.7 | Keyboard focus indicator is visible | `outline: none` with no replacement |
-| Focus appearance | 2.4.11 | Focus indicator area ≥ perimeter of component (WCAG 2.2) | 1px outline only |
+| Focus not obscured (minimum) | 2.4.11 | A focused component is not entirely hidden by author-created content (AA, WCAG 2.2) | Sticky header or cookie banner covers the focused element |
+| Focus appearance | 2.4.13 | Focus indicator is at least as large as a 2px perimeter of the component and has 3:1 contrast between focused and unfocused states (AAA, WCAG 2.2) | 1px outline only |
 | Pointer gestures | 2.5.1 | Multipoint gestures have single-pointer alternatives | Pinch-only zoom |
-| Touch target size | 2.5.5 | Touch targets ≥ 44×44px | 24px icon buttons without padding |
+| Target size (minimum) | 2.5.8 | Targets ≥ 24×24px (AA, WCAG 2.2). Exceptions: spacing (a 24px circle centred on each undersized target intersects no other target and no other such circle), equivalent control, inline, user agent default, essential. 44×44px is AAA (2.5.5) | Adjacent icon buttons under 24px |
 | Timing adjustable | 2.2.1 | Users can extend or disable time limits | Session timeout with no warning |
 | Pause motion | 2.2.2 | Moving or auto-updating content can be paused | Autoplaying carousel |
 
@@ -56,7 +57,7 @@
 
 | Criterion | ID | Requirement | Common failure |
 |-----------|-----|-------------|----------------|
-| Parsing | 4.1.1 | Valid HTML — no duplicate IDs, properly nested | Duplicate form element IDs |
+| Parsing (obsolete) | 4.1.1 | Obsolete and removed in WCAG 2.2; do not report it. Report duplicate IDs under 1.3.1 or 4.1.2 where they break relationships or names | — |
 | Name, role, value | 4.1.2 | UI components have accessible name, role, state | Custom components without ARIA |
 | Status messages | 4.1.3 | Status messages programmatically determined | Toast notifications without live region |
 

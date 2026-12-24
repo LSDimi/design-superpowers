@@ -10,7 +10,7 @@
 
 **Baseline alignment** — for mixed type sizes or icon+text pairs, align to the text baseline, not the bounding box top. A 12px label next to a 16px label aligned by bounding box will look off by ~2px.
 
-**Alignment tolerance:** 0px. There is no "close enough." Off-by-1px misalignment is visible in screenshots and fails QA. Use a grid, use auto-layout (Figma), or use CSS Flexbox — do not eyeball.
+**Alignment tolerance:** 0px, except documented optical adjustments (below). There is no "close enough." Off-by-1px misalignment is visible in screenshots and fails QA. Use a grid, use auto-layout (Figma), or use CSS Flexbox — do not eyeball.
 
 **Grid alignment vs. visual alignment:** Sometimes strict grid alignment creates optical misalignment (e.g., rounded icons look smaller than flat ones at the same bounding box). Apply optical adjustment only when the math-correct position looks wrong — document the exception.
 
@@ -62,7 +62,7 @@ Three quick tests to verify hierarchy without tools:
 
 | Test | How to do it | What it reveals |
 |------|-------------|----------------|
-| **Squint test** | Defocus your eyes or squint at the screen | Only the top 1–2 hierarchy levels remain visible; if nothing stands out → no clear hierarchy |
+| **Prominence ranking** | For each main element, note size, weight and contrast ratio against its background, then rank them | The top 1–2 should be the intended primary elements; if several tie → no clear hierarchy |
 | **3-second test** | Look at the screen for 3 seconds, look away. What did you see? | Whatever the user noticed first is the actual hierarchy — compare to intended hierarchy |
 | **Grayscale test** | Remove all color (Figma: Desaturate; browser: `filter: grayscale(1)`) | Hierarchy must survive without color; if it collapses → over-reliance on color alone |
 
@@ -89,7 +89,7 @@ What separates competent from crafted — and the signature "tells" that mark AI
 - **Shadow language follows the style family.** Each aesthetic has its own depth grammar — Swiss: none; neubrutalism: hard offset, zero blur; glassmorphism/Frutiger Aero: translucency and specular gloss, not fuzzy drops; neumorphism: dual light+dark extrusion (with its documented contrast failures). Mixing grammars (a soft blurred shadow on a neubrutalist card) is a craft failure. Recipes: `visual-styles.csv`.
 - **Whitespace first:** start over-spaced and remove; tighten within a group, loosen between groups so proximity carries meaning.
 - **Separate without borders** where possible (spacing / background shift / soft shadow); use a card only when elevation communicates real hierarchy.
-- **Design every state:** loading (skeleton matching final shape, not a generic spinner), empty (composed, shows how to populate), error (inline for forms, toast for transient), plus tactile active feedback.
+- **Design every state:** loading (under 1s, no indicator; a spinner for a single module; a skeleton matching the final shape for a full page under 10s; a progress bar beyond 10s), empty (composed, shows how to populate), error (inline for forms, toast for transient), plus tactile active feedback.
 - **Layout variety:** each section a distinct layout family; grid cell count = item count with real visual variation.
 
 **Generative "tells" (avoid — these cheapen otherwise good work):**
@@ -112,7 +112,7 @@ Run before marking a screen ready for review:
 - [ ] Icon sizes are consistent within the same context (all 16px or all 20px in a list)
 - [ ] All border radii are from the token scale
 - [ ] All shadows are from the elevation token scale
-- [ ] Squint test passes — primary action is visually dominant
+- [ ] Prominence ranking passes — primary action is visually dominant
 - [ ] Grayscale test passes — hierarchy is legible without color
 - [ ] All left edges in a column are aligned (0px tolerance)
 - [ ] Component spacing follows proximity principle (related = closer, unrelated = farther)

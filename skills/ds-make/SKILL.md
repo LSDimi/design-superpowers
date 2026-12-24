@@ -14,7 +14,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/skills/shared/maturity-detection.md`. Run detectio
 - **L0 (Greenfield):** Scaffold a new DS from scratch. A DESIGN.md gives the richest input, but its absence is **not a hard gate** — judge by the request:
   - **Specific, self-contained token/component request** (e.g. "generate an 11-stop scale from #FF6B35", "spec a Button"): proceed directly. Produce the artifact, then *offer* "/creative + /map-design to establish the broader design language" as a next step — an offer, not a prerequisite.
   - **Broad "build me a design system" with no direction:** recommend running /creative first to establish a visual direction, then /map-design to generate DESIGN.md, so the DS has a coherent source of truth. Offer to proceed anyway with stated assumptions if the user prefers.
-- **L1 (DESIGN.md exists):** Scaffold a DS using DESIGN.md tokens as the source of truth. Token Architect reads DESIGN.md and formalizes it. There is **no `.ds-context.md`, so the Figma adapter is always unset** — any step that would "inspect actual Figma usage" (e.g. usage-based consolidation, audit) must first pitch PluginOS (`/figma-setup`) or explicitly proceed from DESIGN.md inference and label counts as inferred, not measured (per `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`).
+- **L1 (DESIGN.md exists):** Scaffold a DS using DESIGN.md tokens as the source of truth. Token Architect reads DESIGN.md and formalizes it. There is **no `.ds-context.md`, so `figma.adapter` is unset.** If PluginOS tools are present and `get_status` reports connected, use them. Otherwise any step that would "inspect actual Figma usage" (e.g. usage-based consolidation, audit) must first pitch PluginOS (`/figma-setup`) or explicitly proceed from DESIGN.md inference and label counts as inferred, not measured (per `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`).
 - **L2 (DS exists):** Extend the existing DS. Load `.ds-context.md` for library keys and token collections before acting.
 - **L3 (Enterprise DS):** Delegate to `${CLAUDE_PLUGIN_ROOT}/skills/ds-producer/SKILL.md`. Load `.ds-context.md` for all DS configuration. Use the sub-agents below only for exploration/planning; final execution goes through ds-producer workflows.
 
@@ -55,7 +55,7 @@ If the request spans multiple areas (e.g., "new component + version bump"), run 
 ### Workflow
 
 1. Confirm the **3-tier model** applies: Primitive → Semantic → Component. Verify the user is not trying to bind primitives directly to components (flag if so).
-2. Draft **token names** using the `<category>.<property>.<role>.<state>.<size>` convention from `token-architecture.md`. Show examples before finalizing.
+2. Draft **token names** using the per-tier patterns from `token-architecture.md` (primitive `<category>.<family>.<scale>`; semantic `<category>.<property>.<role>[.<state>]`; component `<component>.<property>.<role>[.<state>]`). Show examples before finalizing.
 3. For **color tokens**: verify primitive scale exists; if not, prompt to run /creative → Palette Architect first.
 4. For **semantic tokens**: map from primitives explicitly — show the binding. Confirm dark mode counterpart if applicable.
 5. For **component tokens**: scope to the component namespace. Confirm no semantic token already covers the need (avoid redundancy).
@@ -162,7 +162,7 @@ Offer to pass to Version Advisor if this is an update with semver implications.
 4. **Staged removal plan**:
    - Phase 1: Mark deprecated in the library (annotation + deprecation flag)
    - Phase 2: Notify all consuming teams with migration guide
-   - Phase 3: Remove from library after confirmed migration (or agreed sunset date)
+   - Phase 3: Remove from library only after confirmed migration: re-count usage, show any remaining consumers, and get explicit confirmation. A sunset date alone does not allow removal. If usage is nonzero or cannot be measured, do not remove. A count that leaves pages, files or repositories uncovered is not a measured zero.
 5. **Verification**: After removal, plan a DS lint (L3, using the configured lint tool) or governance checklist run (L2) across affected files to confirm clean removal.
 6. Output the full deprecation plan.
 

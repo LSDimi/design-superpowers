@@ -17,3 +17,7 @@ docs/superpowers/*
 # generated font inventories
 fonts-inventory.txt
 fonts-figma.txt
+
+# research notes and eval run output
+docs/research/
+evals/results/

@@ -39,7 +39,7 @@ governance:
     - "Final files"
   lint:
     tool: "Acme Lint"
-    command: "npx acme-ds-lint"
+    command: "acme-ds-lint"
   docs:
     tool: custom
     repo: "https://example.com/acme-ds-docs"

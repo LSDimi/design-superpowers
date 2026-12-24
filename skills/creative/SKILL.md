@@ -20,7 +20,7 @@ Always announce the detected level before proceeding.
 
 ## Figma inspection
 
-If a request asks you to look at, refresh, or pull references from a Figma file (e.g. "moodboard from our current file", "explore within our existing screens"), route through `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`. At L0/L1 the adapter is **always unset** — do not imply a live inspection: either fire the install pitch (`/figma-setup`) or proceed from DESIGN.md / provided images and say which. `/creative`'s core exploration does not require Figma; never block direction work on a missing bridge.
+If a request asks you to look at, refresh, or pull references from a Figma file (e.g. "moodboard from our current file", "explore within our existing screens"), route through `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`. If PluginOS tools are present and `get_status` reports a connected bridge, use them, even with `figma.adapter` unset. Fire the install pitch (`/figma-setup`) only when the tools are absent. Do not imply a live inspection that did not happen: if you proceed from DESIGN.md / provided images, say so. `/creative`'s core exploration does not require Figma; never block direction work on a missing bridge.
 
 ## Always Load
 
@@ -134,7 +134,7 @@ Offer to hand off to Typography Director or token-naming via /ds-make.
 
 **Load additionally:** `${CLAUDE_PLUGIN_ROOT}/skills/shared/knowledge/typography.md`; `${CLAUDE_PLUGIN_ROOT}/skills/shared/font-availability.md` (availability probes + marks)
 
-**Optional L3 query:** `Grep pattern="readab" path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/psychological-principles.csv"` for cognitive load references; `Grep pattern="<typography class or context hook>" -i path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/typography-styles.csv"` for ranked, sourced candidates per classification (used by the resolver).
+**Optional L3 query:** `Grep pattern="read|legib" -i path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/psychological-principles.csv"` for cognitive load references; `Grep pattern="<typography class or context hook>" -i path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/typography-styles.csv"` for ranked, sourced candidates per classification (used by the resolver).
 
 ### Ask first
 
@@ -146,7 +146,7 @@ Offer to hand off to Typography Director or token-naming via /ds-make.
 
 1. Run the availability probes from `font-availability.md` (cache-first; Figma probe only for Figma deliverables). Derive the typography *class* from the theme/context (style-contexts.csv rows and archetypes name classes), then resolve class → concrete fonts via the **Classification Resolver** in `font-availability.md` (typography-styles.csv ranked candidates; first available wins; better-but-absent candidates ship `[needs-install]` with source + license AND a working installed substitute). Recommend the **font pair**: primary (display/headings) + secondary (body/UI), justified against the tone, with a fallback stack; every named font carries its availability mark.
 2. Select a **modular scale ratio** from `typography.md` based on density dial: 1.125 (tight/product), 1.2 (balanced), 1.25 (editorial), 1.333 (expressive). Base: 16px.
-3. Generate the **type scale** — 7 steps: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `2xl`. Calculate size in px and rem. Map each to a semantic role (caption, body, label, heading-sm, heading-md, heading-lg, display).
+3. Generate the **type scale** — 7 steps, named as in `typography.md`: `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, `text-3xl`. Calculate size in px and rem. Map each to a semantic role (caption, body, label, heading-sm, heading-md, heading-lg, display).
 4. Define **line height** per role: 1.4–1.6 for body, 1.1–1.3 for headings.
 5. Define **letter spacing** per role: 0 for body, +0.5–1% for small labels, -0.5–1% for large display.
 6. Flag any anti-patterns from `typography.md` triggered by the choices.
@@ -175,7 +175,7 @@ Offer to feed into Layout Strategist or /ds-make Token Architect next.
 
 **Load additionally:** `${CLAUDE_PLUGIN_ROOT}/skills/shared/knowledge/layout.md`
 
-**Optional L3 query:** `Grep pattern="navigation\|grid\|spacing" path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/usability.csv"` for layout usability anchors.
+**Optional L3 query:** `Grep pattern="navigation|grid|spacing" path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/usability.csv"` for layout usability anchors.
 
 ### Ask first
 
@@ -186,7 +186,7 @@ Offer to feed into Layout Strategist or /ds-make Token Architect next.
 ### Workflow
 
 1. Select the **grid system** from `layout.md` — 12-col for product UI (default), 8-col for dense data, fluid for marketing. Justify the choice.
-2. Establish the **spacing base unit** (4px for dense UI, 8px standard) and generate the t-shirt scale: `xs`=4, `sm`=8, `md`=16, `lg`=24, `xl`=32, `2xl`=48, `3xl`=64.
+2. Establish the **spacing base unit** (4px for dense UI, 8px standard) and use the spacing scale from `layout.md` for that base: `space-1`, `space-2`, `space-3`, `space-4`, `space-5`, `space-6`, `space-8`.
 3. Define **inset / stack / inline** spacing patterns with token references.
 4. Define **breakpoints** — mobile-first unless otherwise specified: `sm`=480, `md`=768, `lg`=1024, `xl`=1280, `2xl`=1440.
 5. Propose **density mode** parameterization — compact (0.75× base), default (1×), comfortable (1.25×).
@@ -257,7 +257,7 @@ Keep/evolve/retire table + depth recommendation + migration bridge. Every "retir
 
 **Load additionally:** `${CLAUDE_PLUGIN_ROOT}/skills/shared/knowledge/brand-design.md` (two-layer brand knowledge: universal principles + named typologies) and `${CLAUDE_PLUGIN_ROOT}/skills/shared/knowledge/art-direction.md` (imagery is a brand asset). `creative-direction.md` (already loaded) provides the theme statement method.
 
-**Optional L3 query:** `Grep pattern="<emotion or association>" path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/psychological-principles.csv"` for association backing; `Grep pattern="story\|credib\|emotion" path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` (SUCCES rows) for message-stickiness backing.
+**Optional L3 query:** `Grep pattern="<emotion or association>" path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/psychological-principles.csv"` for association backing; `Grep pattern="story|credib|emotion" -i path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` (SUCCES rows) for message-stickiness backing.
 
 **Maturity behavior:** Brand direction is upstream of product execution at every level. At L2/L3, brand moves that touch tokens/components route to /ds-make; this sub-agent defines the brand layer and its translation contract, never edits the DS directly.
 

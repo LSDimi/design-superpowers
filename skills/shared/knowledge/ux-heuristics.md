@@ -28,7 +28,7 @@ Three types of cognitive load affect usability:
 | **Germane** | Load that builds useful mental models | Optimize via consistent patterns, progressive disclosure |
 
 **Measuring extraneous load:**
-- Count decision points per screen (target ≤3 primary decisions per view)
+- Count decision points per screen (one primary action per view; justify extra decisions by the task)
 - Count words on screen excluding content (fewer = better)
 - Run a 5-second test: what is the user supposed to do? If unclear → extraneous load too high
 
@@ -38,9 +38,9 @@ Cite these by name alongside Nielsen's 10 when a finding is about targeting, cho
 
 | Law | Statement | Design lever / when to cite |
 |-----|-----------|------------------------------|
-| **Fitts's Law** | Time to acquire a target ∝ distance ÷ target size. Bigger + closer = faster. | Primary CTAs get large hit areas near the pointer's likely path; screen edges/corners are "infinitely large" (pin destructive-safe actions there). Cite for small/crowded tap targets, far-flung primary actions, tiny close buttons. Pairs with the 44×44px touch-target floor in `accessibility.md`. |
+| **Fitts's Law** | Time to acquire a target ∝ distance ÷ target size. Bigger + closer = faster. | Primary CTAs get large hit areas near the pointer's likely path; screen edges/corners are "infinitely large" (pin destructive-safe actions there). Cite for small/crowded tap targets, far-flung primary actions, tiny close buttons. Pairs with the target sizes in `accessibility.md`: 24×24px AA floor, 44×44px recommended. |
 | **Hick's Law** | Decision time ∝ log₂(number of choices). More options = slower. | Reduce/chunk choices; use progressive disclosure and sensible defaults. Cite for overloaded menus, too many primary actions per view, sprawling settings. |
-| **Miller's Law** | People hold ~7±2 chunks in working memory. | Chunk long forms/lists; group nav. Cite for ungrouped 10+ item sets. |
+| **Miller's Law** | Working memory holds about 4 chunks. Visible menus are not memory-bound. | Chunk long forms and anything users must hold in memory. Cite for recall across steps and ungrouped long forms; not as a cap on visible menu items. |
 | **Jakob's Law** | Users expect your product to work like the others they already know. | Prefer conventional patterns over novel ones without cause. Cite for reinvented standard controls. |
 | **Doherty Threshold** | Keep system response < 400ms or perceived productivity drops. | Optimistic UI, skeletons, immediate feedback. Cite for actions with no status under load (pairs with Nielsen #1). |
 
@@ -55,9 +55,9 @@ Cite these by name alongside Nielsen's 10 when a finding is about targeting, cho
 
 | Level | Name | Definition | Action required |
 |-------|------|------------|-----------------|
-| **P0** | Blocker | Prevents task completion; causes data loss or security risk | Fix before release |
+| **P0** | Blocker | Prevents task completion; causes data loss or security risk; includes accessibility blockers (keyboard trap, contrast failure on normal text, content flashing more than 3 times per second) | Fix before release |
 | **P1** | Major | Causes significant confusion or repeated error; workaround exists but painful | Fix in current sprint |
-| **P2** | Minor | Sub-optimal; users can complete task but with friction | Fix in next sprint |
+| **P2** | Minor | Sub-optimal; users can complete task but with friction | Fix before handoff |
 | **P3** | Cosmetic | Aesthetic or polish issue; no functional impact | Backlog |
 
 ## Evaluation Output Format

@@ -9,10 +9,13 @@ Run these checks in order. Stop at the first match:
 1. Check if `.ds-context.md` exists at the project root.
 2. If it exists: Read the YAML frontmatter.
    - If `ds.maturity` is `enterprise` OR `governance.tier` is `enterprise` → **L3 Enterprise DS**
-   - Otherwise → **L2 Has design system**
-3. If `.ds-context.md` does not exist: Check if `DESIGN.md` exists at the project root.
+   - Otherwise, if `ds.maturity` is `greenfield` → go to step 3 (**L0 Greenfield**, or L1 once a `DESIGN.md` exists)
+   - Otherwise, if `ds.maturity` is `defined` → **L1 Design language defined**
+   - Otherwise, if it has any `ds.*` field or at least one entry in `figma.libraries` → **L2 Has design system**
+   - Otherwise (for example, only `figma.adapter` and `figma.status`) → go to step 3, as if the file did not exist
+3. If there is no `.ds-context.md`, or step 2 sent you here: Check if `DESIGN.md` exists at the project root.
    - If `DESIGN.md` exists → **L1 Design language defined**
-   - If neither exists → **L0 Greenfield**
+   - If it does not → **L0 Greenfield**
 
 ## Announce
 
@@ -28,7 +31,7 @@ At L3, also announce:
 
 | Level | /creative | /ds-make | /ds-manage | /design | /design-review | /map-design |
 |-------|-----------|----------|------------|---------|----------------|-------------|
-| L0 | Full freedom; no constraints (refresh requests hand off to first-direction exploration — nothing exists to refresh) | Scaffold from scratch | Not available (no DS to manage) | Use DESIGN.md or freeform | Visual quality + UX only | Full extraction; generate DESIGN.md |
+| L0 | Full freedom; no constraints (refresh requests hand off to first-direction exploration — nothing exists to refresh) | Scaffold from scratch | Not available (no DS to manage) | Recommend /creative then /map-design; or proceed now with every value flagged provisional | UX, accessibility, visual quality, motion (if present); no DS compliance | Full extraction; generate DESIGN.md |
 | L1 | Refine existing design language | Extend toward a DS | Limited; governance not defined | Use DESIGN.md as constraint | All L0 + DESIGN.md conformance | Refresh DESIGN.md from current state |
 | L2 | DS-constrained exploration | Extend the DS; use .ds-context.md | Full operations with governance.md rules | Full DS-aware composition | All + DS compliance checking | Refresh mode; snapshot DS state |
 | L3 | DS-constrained; flag if exploring outside DS | Delegate to ds-producer workflows | Full operations + lint via configured adapter | Delegate to ds-consumer | All + lint-based DS compliance | Limited; enterprise DS already defined |
@@ -40,7 +43,7 @@ At L3, also announce:
 | "start a design system", "create tokens from scratch" | L0 |
 | "I have a DESIGN.md, extend it" | L1 |
 | "use our component library", "check against our DS" | L2 |
-| "publish to the cascade", "run lint", "generate docs" | L3 |
+| "publish to the cascade", "run lint", "generate docs" | L2 or L3 |
 
 ## Project context files
 

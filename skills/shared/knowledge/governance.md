@@ -44,9 +44,10 @@ Breaking DS rules is ONLY acceptable during DS Producer discovery and iteration 
 ## Deprecation
 
 1. Run analytics to assess usage across all library consumers
-2. Remove from related files and patterns (unlink dependencies first)
+2. Mark the component deprecated and name its replacement
 3. Notify consumers with migration path (minimum 1 sprint lead time for Major)
-4. Delete the component after migration window
+4. After the migration window, migrate remaining uses (unlink dependencies first) and re-count usage
+5. Show the remaining consumers and get explicit confirmation, then remove the component. Never remove it while usage is nonzero or unmeasured (a count that leaves pages, files or repositories uncovered is unmeasured)
 
 ## Consumption Rules
 
@@ -100,7 +101,7 @@ Use this during /ds-manage Publisher and /design-review DS Compliance Checker wo
 - Dark mode applied to test frames
 
 **Demo Area:**
-- Property table generated (Prostar plugin)
+- Property table generated (with the Prostar plugin if the team uses it)
 - Overflow behavior explained if applicable
 - Max width described if applicable
 - Component version removed from frame names

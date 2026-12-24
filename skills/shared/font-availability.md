@@ -6,9 +6,11 @@ A font recommendation the user can't render is a broken deliverable. Every named
 
 | Mark | Meaning | Behavior |
 |------|---------|----------|
-| `[installed]` | Present on the user's machine | Safe for code and local design work |
+| `[installed]` | Present on the user's machine | Safe for local design work. Not proof of a web, app or redistribution licence: check the licence before shipping the font |
 | `[figma]` | Available in the user's Figma (Google Fonts or shared org fonts) but not installed locally | Safe for Figma work; flag for code handoff (needs webfont or install) |
 | `[needs-install]` | Not found in either inventory | Still recommendable — but must ship with a source (Google Fonts / Fontshare / foundry) and license note, plus the closest available fallback |
+
+**San Francisco (SF) fonts:** use downloaded SF files only for mock-ups of Apple-platform interfaces, whatever their mark. For web or cross-platform output, use the `-apple-system` font stack in code or an open substitute.
 
 ## Probe 1 — Local fonts (cache-first)
 
@@ -37,7 +39,7 @@ Normalize both sides before comparison: lowercase, strip weight/style words (hai
 
 When a context row, style recipe, or archetype names a typography *class* ("old-style serif", "geometric sans", "condensed athletic"), resolve it deterministically:
 
-1. Grep `${CLAUDE_PLUGIN_ROOT}/skills/shared/data/typography-styles.csv` for the class. When you know the class name, anchor to the row start (`Grep pattern="^Humanist Sans" -i`) so sibling rows ("Geometric Sans", "Neo-Grotesque Sans") don't collide; use unanchored keyword grep only for discovery (rows carry synonyms and serves-hooks as keywords).
+1. Grep `${CLAUDE_PLUGIN_ROOT}/skills/shared/data/typography-styles.csv` for the class. When you know the class name, anchor to the row start (Grep with `-i` and the pattern `^"?Humanist Sans`) so sibling rows ("Geometric Sans", "Neo-Grotesque Sans") don't collide; use unanchored keyword grep only for discovery (rows carry synonyms and serves-hooks as keywords).
 2. Walk the row's **ranked candidates in order**; the first candidate present in the user's inventory (local — or Figma inventory for Figma deliverables) is the working choice, marked `[installed]`/`[figma]`.
 3. If a higher-ranked candidate is genuinely better for the brief but absent, recommend it `[needs-install]` (source + license from the row) **and** name the first-available candidate as the working substitute — the user gets both the ideal and the usable-today option.
 4. If NO candidate is available (rare — every class carries a macOS-bundled fallback), fall back to the row's closest sibling class and say so.

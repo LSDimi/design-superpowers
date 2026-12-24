@@ -48,7 +48,7 @@ Always validate after generating a scale. Required pairs to check:
 | Use case | Minimum ratio | Target ratio | Standard |
 |----------|--------------|--------------|----------|
 | Body text on background | 4.5:1 | 7:1 | WCAG 2.1 AA / AAA |
-| Large text (≥18px bold / ≥24px regular) | 3:1 | 4.5:1 | WCAG 2.1 AA |
+| Large text (≥18.66px bold / ≥24px regular) | 3:1 | 4.5:1 | WCAG 2.1 AA |
 | UI components (borders, icons) | 3:1 | — | WCAG 2.1 AA |
 | Decorative / non-informative | No requirement | — | — |
 
@@ -63,7 +63,7 @@ Always validate after generating a scale. Required pairs to check:
 
 Dark mode is not simply inverted light mode. Follow this approach:
 
-1. **Invert lightness, preserve hue:** If light mode uses `brand-60` for a CTA, dark mode uses `brand-40` (same hue, lower lightness step).
+1. **Invert lightness, preserve hue:** If light mode uses `brand-60` for a CTA, dark mode uses `brand-40` (same hue, lighter, lower-numbered step).
 2. **Adjust saturation slightly:** Slightly reduce chroma in dark mode — saturated colors vibrate against dark surfaces. Reduce by ~5–10% chroma.
 3. **Semantic tokens swap automatically:** If you built semantic tokens on top of primitives, dark mode is just a second theme that re-maps semantics to different primitive steps. Primitives themselves do not change.
 4. **Surfaces stack upward in dark mode:** `surface-0` (darkest) → `surface-1` → `surface-2` (elevated). This is the inverse of light mode convention (light = white, elevated = slightly darker).

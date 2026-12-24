@@ -8,15 +8,15 @@ Built by [Dimitrios Arapis](https://arapis.de) - the full story of this toolchai
 
 ## What it does
 
-Each command is a router that dispatches to specialized sub-agents (27 total). Before doing anything, every command detects your **project maturity** and adapts: the same command gives a greenfield project creative freedom and an enterprise DS strict governance.
+Each command is a router that dispatches to specialized modes (27 total). Before doing anything, every command detects your **project maturity** and adapts: the same command gives a greenfield project creative freedom and an enterprise DS strict governance.
 
 | Command | Use for |
 |---------|---------|
 | `/creative` | Visual direction, moodboards, palettes, typography, layout systems, imagery & art direction, design refreshes, brand architecture |
 | `/ds-make` | Create or evolve DS artifacts: tokens, components, deprecations, versioning |
 | `/ds-manage` | Operate the DS: publish cascades, adoption analytics, documentation, health monitoring |
-| `/design` | Design product features with your existing DS: component selection, layout composition (never invents rogue components) |
-| `/design-review` | Evaluate existing designs: UX heuristics, WCAG 2.1 AA, DS compliance, visual craft, motion. Severity-graded findings with effort estimates |
+| `/design` | Design product features with your existing DS: written specifications for component selection and layout composition (never invents rogue components) |
+| `/design-review` | Evaluate existing designs: UX heuristics, WCAG 2.1 AA plus the 2.2 target-size and focus-not-obscured criteria, DS compliance, visual craft, motion. Severity-graded findings with effort estimates |
 | `/map-design` | Extract a design language from any artifact into a living `DESIGN.md` |
 
 ## What to expect: commands × maturity
@@ -32,7 +32,7 @@ Maturity is detected automatically: **L0** nothing exists · **L1** `DESIGN.md` 
 | `/design-review` | UX + a11y + visual + motion lenses | + DESIGN.md conformance | All 5 lenses incl. DS compliance | + automated lint integration |
 | `/map-design` | Full extraction → generates DESIGN.md | Refreshes DESIGN.md from current state | Refresh + DS snapshot | Limited (the enterprise DS is already the source of truth) |
 
-Read by row to see what a command does as your project matures; read by column to see what your level unlocks. Nothing hard-blocks: lower-maturity paths degrade gracefully with the trade-offs named.
+Read by row to see what a command does as your project matures; read by column to see what your level unlocks. Lower-maturity paths degrade gracefully with the trade-offs named. Two stops remain: the L3 Enterprise workflows do not run without a `.ds-context.md`, and a step that can only be done in Figma waits until PluginOS is installed.
 
 ## What makes it different
 
@@ -41,14 +41,14 @@ Read by row to see what a command does as your project matures; read by column t
 - **Typography that resolves to fonts you actually have.** 14 type classifications, each with ranked candidates: macOS-bundled, Google Fonts (with licenses), commercial benchmarks. The suite **scans your installed fonts** (and your Figma's available fonts) and marks every recommendation `[installed]` / `[figma]` / `[needs-install]`. `/design-review` flags any DESIGN.md font your environment can't render.
 - **Brand strategy in two layers.** Universal principles (distinctive assets, mental availability, promise-vs-product-truth) always outrank the named typologies beneath them (archetypes, brand-architecture types, practice philosophies).
 - **Art direction is a first-class domain.** Imagery meaning (Form + Content + Context), lighting recipes, sequencing logic, 60-word image briefs usable directly as image-model prompts, and an AI image-generation capability ladder that never silently leaves gray boxes.
-- **Behavior-validated, with receipts.** 300+ scenario evals across maturity levels live in the repo (latest cycle: 66/66 plus 5/5 live-Figma). See [`docs/superpowers/test-run-2026-07-13-results.md`](docs/superpowers/test-run-2026-07-13-results.md) and the [capability benchmark](docs/superpowers/benchmark-2026-07.md) against popular AI-design skills.
+- **Behavior-validated, with receipts.** The repo holds the [results summary of the latest eval cycle](docs/superpowers/test-run-2026-07-13-results.md) (66 scenarios: 63 passed first time, the other 3 after same-day fixes) and a [capability benchmark](docs/superpowers/benchmark-2026-07.md) against popular AI-design skills.
 
 ## Getting started
 
 1. Install (the repo is both plugin and marketplace):
 
    ```
-   /plugin marketplace add github:LSDimi/design-superpowers
+   /plugin marketplace add LSDimi/design-superpowers
    /plugin install design-superpowers@design-superpowers
    ```
 2. Run any command in a project directory. It detects your maturity level and asks 2–3 clarifying questions before non-trivial work.
@@ -61,10 +61,10 @@ No Figma account, plugin, or bridge required for any of the above.
 
 ## Optional: live Figma superpowers via PluginOS
 
-Everything works from documents and descriptions. If you want commands to **read and write your actual Figma files** (live node inspection in `/design-review`, DS audits against real components, canvas writes), add [PluginOS](https://github.com/LSDimi/pluginos), a free peer Claude Code plugin:
+Everything works from documents and descriptions. If you want commands to **read and write your actual Figma files** (live node inspection in `/design-review`, DS audits against real components), add [PluginOS](https://github.com/LSDimi/pluginos), a free peer Claude Code plugin:
 
 ```
-/plugin marketplace add github:LSDimi/pluginos
+/plugin marketplace add LSDimi/pluginos
 /plugin install pluginos
 ```
 
@@ -73,15 +73,15 @@ Then install the free [Bridge plugin](https://www.figma.com/community/plugin/162
 ## Architecture
 
 ```
-User → /command → Router → Sub-agent (with scoped knowledge)
+User → /command → Router → Mode (with scoped knowledge)
                               │
                               ├── L1: Core principles (always loaded, ~1K words)
-                              ├── L2: Domain references (loaded per sub-agent)
+                              ├── L2: Domain references (loaded per mode)
                               ├── L3: CSV lookups (grep-on-demand, never pre-loaded)
                               └── L4: Project context (DESIGN.md, .ds-context.md)
 ```
 
-**6 commands → 27 sub-agents → 16 knowledge files + 6 curated CSVs** (~190 rows, every one audited for actionability and retrieval).
+**6 commands → 27 modes → 16 knowledge files + 6 curated CSVs** (~190 rows, every one audited for actionability and retrieval).
 
 | CSV | Contents |
 |-----|----------|
@@ -105,12 +105,12 @@ skills/
 │   ├── ds-context-loader.md    # Shared context loading procedure
 │   ├── ds-context-schema.md    # .ds-context.md field reference
 │   └── design-principles.md    # Legacy IA principles (retained for ds-producer/consumer)
-├── creative/SKILL.md           # /creative + 6 sub-agents
-├── ds-make/SKILL.md            # /ds-make + 4 sub-agents (+ L3 → ds-producer)
-├── ds-manage/SKILL.md          # /ds-manage + 4 sub-agents
-├── design/SKILL.md             # /design + 4 sub-agents (+ L3 → ds-consumer)
-├── design-review/SKILL.md      # /design-review + 5 sub-agents
-├── map-design/SKILL.md         # /map-design + 4 sub-agents
+├── creative/SKILL.md           # /creative + 6 modes
+├── ds-make/SKILL.md            # /ds-make + 4 modes (+ L3 → ds-producer)
+├── ds-manage/SKILL.md          # /ds-manage + 4 modes
+├── design/SKILL.md             # /design + 4 modes (+ L3 → ds-consumer)
+├── design-review/SKILL.md      # /design-review + 5 modes
+├── map-design/SKILL.md         # /map-design + 4 modes
 ├── figma-setup/SKILL.md        # /figma-setup — install/verify the optional PluginOS chain
 ├── ds-producer/SKILL.md        # L3 Enterprise specialization
 └── ds-consumer/SKILL.md        # L3 Enterprise specialization
@@ -119,7 +119,6 @@ docs/superpowers/               # Specs, eval results, benchmark, research notes
 
 ## Documentation
 
-- **Architecture spec:** [`docs/superpowers/specs/2026-04-09-universal-design-plugin-design.md`](docs/superpowers/specs/2026-04-09-universal-design-plugin-design.md)
 - **Latest eval results:** [`docs/superpowers/test-run-2026-07-13-results.md`](docs/superpowers/test-run-2026-07-13-results.md)
 - **Capability benchmark:** [`docs/superpowers/benchmark-2026-07.md`](docs/superpowers/benchmark-2026-07.md)
 - **Sources & attributions:** [`SOURCES.md`](SOURCES.md)
@@ -129,7 +128,7 @@ docs/superpowers/               # Specs, eval results, benchmark, research notes
 
 - Claude Code skills (Markdown SKILL.md format)
 - PluginOS (optional peer plugin for the Figma integration layer)
-- Curated knowledge grounded in classic design frameworks, published usability heuristics, WCAG 2.1 AA, type-classification standards, and verified 2025–26 style research (full attributions: [`SOURCES.md`](SOURCES.md))
+- Curated knowledge grounded in classic design frameworks, published usability heuristics, WCAG 2.1 AA plus the 2.2 target-size and focus-not-obscured criteria, type-classification standards, and verified 2025–26 style research (full attributions: [`SOURCES.md`](SOURCES.md))
 
 ## License
 

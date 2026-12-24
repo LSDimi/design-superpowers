@@ -6,24 +6,24 @@
 
 A type scale uses a modular ratio — each step is the previous multiplied by the ratio. Pick the ratio based on density need.
 
-| Ratio | Name | Best for | Steps from 16px base |
+| Ratio | Name | Best for | Steps in rem (px at 16px root) |
 |-------|------|----------|----------------------|
-| **1.125** | Major Second | Dense UIs, data tables, compact dashboards | 11, 12, 14, 16, 18, 20, 23, 26 |
-| **1.2** | Minor Third | General product UI | 11, 13, 16, 19, 23, 28, 33 |
-| **1.25** | Major Third | Marketing, editorial-leaning product | 10, 13, 16, 20, 25, 31, 39 |
-| **1.333** | Perfect Fourth | Landing pages, editorial, high visual hierarchy | 9, 12, 16, 21, 28, 37, 50 |
+| **1.125** | Major Second | Dense UIs, data tables, compact dashboards | 0.6875 (11), 0.75 (12), 0.875 (14), 1 (16), 1.125 (18), 1.25 (20), 1.4375 (23), 1.625 (26) |
+| **1.2** | Minor Third | General product UI | 0.6875 (11), 0.8125 (13), 1 (16), 1.1875 (19), 1.4375 (23), 1.75 (28), 2.0625 (33) |
+| **1.25** | Major Third | Marketing, editorial-leaning product | 0.625 (10), 0.8125 (13), 1 (16), 1.25 (20), 1.5625 (25), 1.9375 (31), 2.4375 (39) |
+| **1.333** | Perfect Fourth | Landing pages, editorial, high visual hierarchy | 0.5625 (9), 0.75 (12), 1 (16), 1.3125 (21), 1.75 (28), 2.3125 (37), 3.125 (50) |
 
 **Scale roles — map to semantic names, not pixel sizes:**
 
-| Role | Typical size (1.25 ratio, 16px base) | Usage |
+| Role | Typical size (1.25 ratio; px at 16px root) | Usage |
 |------|--------------------------------------|-------|
-| `text-xs` | 10px | Labels, captions, metadata |
-| `text-sm` | 13px | Secondary body, helper text |
-| `text-base` | 16px | Primary body copy |
-| `text-lg` | 20px | Large body, card intros |
-| `text-xl` | 25px | Section headings (h3) |
-| `text-2xl` | 31px | Page headings (h2) |
-| `text-3xl` | 39px | Display headings (h1) |
+| `text-xs` | 0.625rem (10px) | Labels, captions, metadata |
+| `text-sm` | 0.8125rem (13px) | Secondary body, helper text |
+| `text-base` | 1rem (16px) | Primary body copy |
+| `text-lg` | 1.25rem (20px) | Large body, card intros |
+| `text-xl` | 1.5625rem (25px) | Section headings (h3) |
+| `text-2xl` | 1.9375rem (31px) | Page headings (h2) |
+| `text-3xl` | 2.4375rem (39px) | Display headings (h1) |
 
 Never expose pixel values in components. Reference semantic tokens only.
 
@@ -75,7 +75,7 @@ Three levers — use all three, not just size:
 | Lever | Strong | Weak | Note |
 |-------|--------|------|------|
 | **Size** | 2–3 clear tiers visible at a glance | One size for everything | Use scale roles, not arbitrary px |
-| **Weight** | Bold (600–700) vs. regular (400) for contrast | Semibold (500) everywhere | Avoid weights 100–300 for UI text |
+| **Weight** | Bold (600–700) vs. regular (400) for contrast | Medium (500) everywhere | Avoid weights 100–300 for UI text |
 | **Color** | High-contrast primary, mid-contrast secondary, low-contrast tertiary | Same color for all text | Map to semantic tokens: `text-primary`, `text-secondary`, `text-tertiary` |
 
 Rule: **never use size alone to establish hierarchy.** A large, low-weight, low-contrast heading will not read as heading. Combine at least two levers.
@@ -116,4 +116,4 @@ Use `clamp()` for display headings where smooth scaling matters most. Use breakp
 | **Decorative fonts for body copy** | Legibility fails at paragraph length; not accessible | Decorative faces for 1–3 word display only; body always uses readable face |
 | **Pixel-locked type** | Ignores user browser font size preferences | Use `rem` units based on 16px root; never `px` for font-size |
 | **Missing fallback stack** | Flash of unstyled text; broken layout before font loads | Always declare 3-level fallback: custom → generic → system |
-| **All-caps body text** | Slows reading speed by ~14%; fails readability | Reserve all-caps for labels ≤3 words and UI chrome only |
+| **All-caps body text** | Slows reading; fails readability | Reserve all-caps for labels ≤3 words and UI chrome only |

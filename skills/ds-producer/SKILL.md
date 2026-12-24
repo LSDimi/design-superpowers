@@ -48,13 +48,13 @@ Cross-squad conflicts: Expand first (create variants to cover both needs), then 
 0. **Load context:** Follow `${CLAUDE_PLUGIN_ROOT}/skills/shared/ds-context-loader.md`. Extract `ds.name`, `governance.cascade`, `governance.lint.tool`, `governance.lint.command`, `governance.docs.tool`, `figma.libraries`, `tokens.collections`, and `governance.versioning`.
 1. **Discovery:** Explore the need, research existing solutions in the DS, validate with team. Define Acceptance Criteria and get approval before building.
 2. **Shortcut:** Pick up or create ticket → "In Progress"
-3. **Branch:** Create Figma branch: `[Type]-[Name]-[ShortcutID]-v[Version]`
+3. **Branch:** Create Figma branch using the branch naming convention in `${CLAUDE_PLUGIN_ROOT}/skills/shared/knowledge/governance.md`: `<story-id>/<component-name>-v<version>`
 4. **Foundations:** Apply DS foundations, verify via DS lint (`{{governance.lint.tool}}`)
 5. **Build:** Create artifact following structure rules from governance checklist
 6. **Validate:** Run full governance checklist (all applicable sections)
 7. **Test:** Verify at multiple scales + Dark mode + zoom levels
-8. **Document:** Generate uSpec specs (minimum: API spec + anatomy + component properties)
-9. **Demo:** Set up Demo area (Prostar property table, behavioral guidelines, Master file link)
+8. **Document:** Generate docs in the `{{governance.docs.tool}}` format (default: markdown; uSpec specs when `uspec`). Minimum: API spec + anatomy + component properties
+9. **Demo:** Set up Demo area (property table, using Prostar if the team uses it; behavioral guidelines, Master file link)
 10. **Peer Review:** Submit for async review on Figma branch (4-eye principle: 2 reviewers standard, 1 for minor, whole team for major refactors)
 11. **Publish:** After approval from designated approver(s), follow Publishing workflow (Workflow 5)
 12. **Shortcut:** Update ticket, write changelog, notify stakeholders
@@ -73,7 +73,7 @@ Cross-squad conflicts: Expand first (create variants to cover both needs), then 
 4. **Modify:** Apply changes following structure and property rules
 5. **Validate:** Run governance checklist
 6. **Test:** Multi-scale + Dark mode + zoom levels
-7. **Document:** Update uSpec documentation
+7. **Document:** Update the docs in the `{{governance.docs.tool}}` format (default: markdown; uSpec specs when `uspec`)
 8. **Demo:** Update Demo area
 9. **Version:** Bump per semver:
    - **Major** — Structure change that triggers override loss on update acceptance
@@ -90,7 +90,7 @@ Cross-squad conflicts: Expand first (create variants to cover both needs), then 
 1. **Fetch:** Get component/pattern via your configured Figma adapter (see `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`)
 2. **Checklist:** Run full governance checklist — pass/fail per item, expand only on failures
 3. **Structure audit:** Unnecessary nesting, hidden objects, resize behavior
-4. **Token compliance:** Verify all tokens from the foundations library (`{{figma.libraries[role=tokens]}}`)
+4. **Token compliance:** Verify all tokens from the foundations library (`{{figma.libraries[role=foundations]}}`, or the library with role `tokens` if there is none)
 5. **Naming audit:** Layer names, property names, component naming conventions
 6. **Report:** Findings with severity (P0-P3) + specific fix suggestions
 7. **Shortcut:** Create tickets for findings if requested
@@ -100,7 +100,7 @@ Cross-squad conflicts: Expand first (create variants to cover both needs), then 
 0. **Load context:** Follow `${CLAUDE_PLUGIN_ROOT}/skills/shared/ds-context-loader.md`. Extract `ds.name`, `governance.cascade`, `governance.lint.tool`, `governance.lint.command`, `governance.docs.tool`, `figma.libraries`, `tokens.collections`, and `governance.versioning`.
 1. Identify component(s) to document
 2. Fetch via your configured Figma adapter (see `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`)
-3. Generate uSpec docs (choose from: API spec, color annotation, structure spec, screen reader spec, motion spec, anatomy, component properties)
+3. Generate docs in the `{{governance.docs.tool}}` format (default: markdown; uSpec when `uspec`). Choose from: API spec, color annotation, structure spec, screen reader spec, motion spec, anatomy, component properties
 4. Review output with user
 5. Apply to Demo area
 
@@ -116,6 +116,8 @@ Publishing is a controlled cascade. Changes propagate upward through dependent a
 
 **Steps:**
 0. **Load context:** Follow `${CLAUDE_PLUGIN_ROOT}/skills/shared/ds-context-loader.md`. Extract `ds.name`, `governance.cascade`, `governance.lint.tool`, `governance.lint.command`, `governance.docs.tool`, `figma.libraries`, `tokens.collections`, and `governance.versioning`.
+
+**Plan first:** List the artifact, each dependent by cascade level and what changes, then stop. Publish to a library only after the user says yes.
 
 **Per cascade level:**
 1. Publish the updated artifact
@@ -136,12 +138,15 @@ Publishing is a controlled cascade. Changes propagate upward through dependent a
 ### 6. Deprecation
 
 0. **Load context:** Follow `${CLAUDE_PLUGIN_ROOT}/skills/shared/ds-context-loader.md`. Extract `ds.name`, `governance.cascade`, `governance.lint.tool`, `governance.lint.command`, `governance.docs.tool`, `figma.libraries`, `tokens.collections`, and `governance.versioning`.
-1. **Analyze:** Run analytics to assess current usage (per Squad + global)
-2. **Plan:** Identify all files, patterns, and dependencies that reference the component
-3. **Remove references:** Clean up from related files and patterns
-4. **Communicate:** Announce deprecation in Governance meeting + Shortcut
-5. **Delete:** Remove the component from the library
-6. **Verify:** Run DS lint (`{{governance.lint.command}}`) across affected files to confirm clean removal
+1. **Measure:** Run analytics to assess current usage (per Squad + global). Identify all files, patterns, and dependencies that reference the component
+2. **Deprecate:** Mark the component deprecated in the library and name the replacement
+3. **Notify:** Announce in Governance meeting + Shortcut, with the migration path
+4. **Wait:** Hold for the migration window (minimum 1 sprint lead time for Major)
+5. **Migrate:** Move consumers to the replacement and clean up references in related files and patterns
+6. **Re-count:** Measure usage again and show the remaining consumers
+7. **Confirm:** Get explicit confirmation to remove. If usage is nonzero or cannot be measured, do not delete. A count that leaves pages, files or repositories uncovered is not a measured zero
+8. **Remove:** Remove the component from the library
+9. **Verify:** Run DS lint (`{{governance.lint.command}}`; show the command and ask first, run only on a yes) across affected files to confirm clean removal
 
 ### 7. Handle Consumer Component Requests
 
@@ -160,6 +165,8 @@ When DS Consumer flags a component gap or suggests an update:
 ### DS Lint (Configured Lint Tool — `{{governance.lint.tool}}`)
 
 **When to run:** After every structural change, before peer review, before publishing. Lint failures are **blocking**.
+
+**Running `{{governance.lint.command}}`:** it comes from the repo's `.ds-context.md`. Show the exact command and ask in one step; run it only on a yes.
 
 **Two modes:**
 - **Variable Check (Linter):** Scans nodes for rule types, flags violations, offers one-click fixes
@@ -187,7 +194,7 @@ When DS Consumer flags a component gap or suggests an update:
 | `strokeWidth` | Stroke weight bound to DS FLOAT variable | Hardcoded stroke widths |
 | `radius` | Corner radius bound to DS variable (per-corner) | Hardcoded border radius |
 | `spacing` | Auto-layout padding + itemSpacing bound to DS variables | Hardcoded spacing values |
-| `textStyle` | Text style is from the foundations library (`{{figma.libraries[role=tokens]}}`) | Missing text style, or non-DS text style |
+| `textStyle` | Text style is from the foundations library (`{{figma.libraries[role=foundations]}}`, or the library with role `tokens` if there is none) | Missing text style, or non-DS text style |
 | `textComponent` | Text wrapped in DS typography component (not detached) | Bare text nodes, detached typography components |
 | `effectStyle` | Effect style from the DS | Missing or non-DS effect style |
 | `gridStyle` | Grid/layout style from the DS | Missing or non-DS grid style |
@@ -202,7 +209,7 @@ When DS Consumer flags a component gap or suggests an update:
 
 ### Library Analytics (Node.js CLI — NOT a Figma plugin)
 
-**When to run:** Every Monday (per team cadence), before deprecation decisions, during audits.
+**When to run:** On the team's cadence, before deprecation decisions, during audits.
 
 **What it does:** Three-stage pipeline measuring DS adoption across all product files:
 1. Fetches all team Figma files via REST API
@@ -211,11 +218,13 @@ When DS Consumer flags a component gap or suggests an update:
 
 **Tracked libraries:** Use `{{figma.libraries}}` keys from `.ds-context.md`. Track all DS libraries plus any non-DS libraries for comparison.
 
-**Commands:**
+**Commands** (the project's own pipeline, not shipped with this plugin; run it with its token already configured and never paste tokens into chat):
 ```bash
-FIGMA_TOKEN=xxx npm run build                    # Full pipeline
-FIGMA_TOKEN=xxx npm run build -- --skip-file-list  # Re-process cached data
+npm run build                        # Full pipeline
+npm run build -- --skip-file-list    # Re-process cached data
 ```
+
+If the project has no such pipeline, count usage with grep in the codebase or PluginOS `find_instances` (current page only), and state what was not covered.
 
 **Output:** `output/latest_library_instances.csv` — one row per component per file:
 ```
@@ -226,12 +235,12 @@ Library, Component, Team, Project, File, Instances
 
 **Agent integration:** Fully headless. Run via subprocess, parse CSV output. Cache invalidates automatically via `lastModified`.
 
-### Prostar
+### Prostar (if the team uses it)
 - Use in Demo area to generate property tables
 - Run after finalizing component properties
 - If property table shows weird or illogical states → component structure needs fixing
 
-### uSpec (via MCP)
+### uSpec (via MCP, when `{{governance.docs.tool}}` is `uspec`)
 - Generate documentation specs directly in Figma
 - Minimum set: API spec + anatomy + component properties
 - Full set: add color annotation, structure, screen reader, motion
