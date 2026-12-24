@@ -15,7 +15,7 @@ Run these checks in order. Stop at the first match:
    - Otherwise (for example, only `figma.adapter` and `figma.status`) → go to step 3, as if the file did not exist
 3. If there is no `.ds-context.md`, or step 2 sent you here: Check if `DESIGN.md` exists at the project root.
    - If `DESIGN.md` exists → **L1 Design language defined**
-   - If neither exists → **L0 Greenfield**
+   - If it does not → **L0 Greenfield**
 
 ## Announce
 
