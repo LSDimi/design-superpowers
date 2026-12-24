@@ -12,7 +12,7 @@ Primitive → Semantic → Component
 |------|---------|---------|------------|
 | **Primitive** | Raw values; named by value | `color.blue.500 = #3B82F6` | Stable — rarely change |
 | **Semantic** | Roles and intent; context-neutral | `color.action.primary = {color.blue.500}` | Change when brand/theme changes |
-| **Component** | Specific usage in one component | `button.bg.primary = {color.action.primary}` | Change when component design changes |
+| **Component** | Specific usage in one component | `button.bg.primary.$root = {color.action.primary}` | Change when component design changes |
 
 **Rule:** Always reference the tier above, never skip. A component token references a semantic token, which references a primitive. Never reference a primitive directly in component code.
 

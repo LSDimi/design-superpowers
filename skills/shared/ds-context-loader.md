@@ -54,8 +54,8 @@ Extract the YAML frontmatter between `---` delimiters. Parse into structured fie
 
 Read `figma.adapter`:
 - If `pluginos` → use PluginOS tools for any Figma operations in this workflow
-- If `figma-mcp` → use classic Figma MCP tools — see `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md` for tool mapping and the four documented exceptions
-- If unset → follow the pitch flow in `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`
+- If `figma-mcp` → use classic Figma MCP tools — see `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md` for tool mapping and the three documented exceptions
+- If unset → follow the detection flow in `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`: a connected PluginOS bridge is still used, and the install pitch fires only when PluginOS tools are missing
 
 ### Step 6: Return context object
 

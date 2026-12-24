@@ -331,7 +331,7 @@ No questions before generating. This sub-agent synthesizes the outputs of the pr
 
 ### Output format
 
-Present the full DESIGN.md draft in a code block for review before writing. The schema of record is the template in `design-md-schema.md` (sections 1–9 numbered, plus optional 10 Motion and 11 Voice & Tone):
+Present the full DESIGN.md draft in a code block for review before writing. The schema of record is the template in `design-md-schema.md` (sections 1–9, numbered; its Field Guide describes the optional Motion and Voice & Tone sections):
 
 ````
 ```markdown

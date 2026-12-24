@@ -96,7 +96,7 @@ Commands announce the detected level at the start of every session: "Detected ma
 | MCP | Status | Purpose |
 |-----|--------|---------|
 | PluginOS | Optional, for live Figma | Primary Figma integration — token-efficient agent-native tools (lint, contrast, exports, audits). Installed as a peer Claude Code plugin via `/plugin install pluginos`. |
-| Figma MCP | Optional | Manual-override only; used for the four documented exceptions in `skills/shared/figma-adapter.md` (Code Connect mapping, `get_design_context` for code generation, visual screenshot, last-resort fallback). |
+| Figma MCP | Optional | Manual-override only; used for the three documented exceptions in `skills/shared/figma-adapter.md` (Code Connect mapping, `get_design_context` for code generation, last-resort fallback, which includes screenshots when the PluginOS `screenshot` operation is unavailable). |
 | Shortcut MCP | Needs setup | Ticket lifecycle, changelogs, comments |
 
 ## Figma Plugins

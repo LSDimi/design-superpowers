@@ -74,7 +74,7 @@ _If none: a single "None" row — do not omit the tier._
 ...
 _If none: "None"._
 
-### P2 — Minor (fix in next sprint)
+### P2 — Minor (fix before handoff)
 | # | Category | Sub-Agent | Location | Issue | Effort | Fix |
 ...
 _If none: "None"._
@@ -211,7 +211,7 @@ _If none: "None"._
 4. **Keyboard pattern check**: Identify interactive elements. Verify they follow expected keyboard patterns from `accessibility.md` (buttons, links, menus, dialogs, tabs). On a flat image, report this as "Not tested": a static image has no keyboard behaviour.
 5. **ARIA check**: Are landmark roles present? Are form elements labeled? Are live regions used where status changes occur? On a flat image, report roles and live regions as "Not tested": an image carries no markup. Visible labels can still be checked.
 6. **Motion a11y**: Does the design use animation? Flag if `prefers-reduced-motion` handling is not addressed. Flag any content that flashes (potential seizure risk).
-7. Assign severity using the P0–P3 rubric from `ux-heuristics.md`. Grade contrast failures by the text's role and task impact: P0 only when the failure prevents task completion, otherwise P1 or P2. Keyboard trap = P0; missing label = P1; missing skip link = P2; cosmetic focus ring styling = P3.
+7. Assign severity using the P0–P3 rubric from `ux-heuristics.md`: contrast failures at normal text = P0; keyboard trap = P0; missing label = P1; missing skip link = P2; cosmetic focus ring styling = P3.
 
 ### Output format
 

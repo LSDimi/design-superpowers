@@ -112,7 +112,7 @@ Run before marking a screen ready for review:
 - [ ] Icon sizes are consistent within the same context (all 16px or all 20px in a list)
 - [ ] All border radii are from the token scale
 - [ ] All shadows are from the elevation token scale
-- [ ] Squint test passes — primary action is visually dominant
+- [ ] Prominence ranking passes — primary action is visually dominant
 - [ ] Grayscale test passes — hierarchy is legible without color
 - [ ] All left edges in a column are aligned (0px tolerance)
 - [ ] Component spacing follows proximity principle (related = closer, unrelated = farther)

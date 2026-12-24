@@ -32,7 +32,7 @@ Maturity is detected automatically: **L0** nothing exists · **L1** `DESIGN.md` 
 | `/design-review` | UX + a11y + visual + motion lenses | + DESIGN.md conformance | All 5 lenses incl. DS compliance | + automated lint integration |
 | `/map-design` | Full extraction → generates DESIGN.md | Refreshes DESIGN.md from current state | Refresh + DS snapshot | Limited (the enterprise DS is already the source of truth) |
 
-Read by row to see what a command does as your project matures; read by column to see what your level unlocks. Nothing hard-blocks: lower-maturity paths degrade gracefully with the trade-offs named.
+Read by row to see what a command does as your project matures; read by column to see what your level unlocks. Lower-maturity paths degrade gracefully with the trade-offs named. Two stops remain: the L3 Enterprise workflows do not run without a `.ds-context.md`, and a step that can only be done in Figma waits until PluginOS is installed.
 
 ## What makes it different
 
@@ -41,14 +41,14 @@ Read by row to see what a command does as your project matures; read by column t
 - **Typography that resolves to fonts you actually have.** 14 type classifications, each with ranked candidates: macOS-bundled, Google Fonts (with licenses), commercial benchmarks. The suite **scans your installed fonts** (and your Figma's available fonts) and marks every recommendation `[installed]` / `[figma]` / `[needs-install]`. `/design-review` flags any DESIGN.md font your environment can't render.
 - **Brand strategy in two layers.** Universal principles (distinctive assets, mental availability, promise-vs-product-truth) always outrank the named typologies beneath them (archetypes, brand-architecture types, practice philosophies).
 - **Art direction is a first-class domain.** Imagery meaning (Form + Content + Context), lighting recipes, sequencing logic, 60-word image briefs usable directly as image-model prompts, and an AI image-generation capability ladder that never silently leaves gray boxes.
-- **Behavior-validated, with receipts.** The repo holds the [results summary of the latest eval cycle](docs/superpowers/test-run-2026-07-13-results.md) (66/66) and a [capability benchmark](docs/superpowers/benchmark-2026-07.md) against popular AI-design skills.
+- **Behavior-validated, with receipts.** The repo holds the [results summary of the latest eval cycle](docs/superpowers/test-run-2026-07-13-results.md) (66 scenarios: 63 passed first time, the other 3 after same-day fixes) and a [capability benchmark](docs/superpowers/benchmark-2026-07.md) against popular AI-design skills.
 
 ## Getting started
 
 1. Install (the repo is both plugin and marketplace):
 
    ```
-   /plugin marketplace add github:LSDimi/design-superpowers
+   /plugin marketplace add LSDimi/design-superpowers
    /plugin install design-superpowers@design-superpowers
    ```
 2. Run any command in a project directory. It detects your maturity level and asks 2–3 clarifying questions before non-trivial work.
@@ -64,7 +64,7 @@ No Figma account, plugin, or bridge required for any of the above.
 Everything works from documents and descriptions. If you want commands to **read and write your actual Figma files** (live node inspection in `/design-review`, DS audits against real components), add [PluginOS](https://github.com/LSDimi/pluginos), a free peer Claude Code plugin:
 
 ```
-/plugin marketplace add github:LSDimi/pluginos
+/plugin marketplace add LSDimi/pluginos
 /plugin install pluginos
 ```
 
