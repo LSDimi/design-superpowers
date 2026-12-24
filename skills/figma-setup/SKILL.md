@@ -11,7 +11,7 @@ Guided setup for the PluginOS Figma integration. Same pitch the figma-adapter sh
 
 ### Step 0 — Check current state
 
-Check whether `mcp__pluginos__*` tools are already available in this session.
+Check whether PluginOS tools are already available in this session. They are named `mcp__pluginos__*`, or `mcp__plugin_pluginos_pluginos__*` when installed as a plugin. Accept either; `mcp__pluginos__` below means both.
 
 - **If yes:** call `mcp__pluginos__get_status`.
   - Connected → tell the user: "PluginOS is installed and the Bridge plugin is running. You're set." Stop.
@@ -33,7 +33,7 @@ Figma work in design-superpowers uses **PluginOS** — a separate Claude Code pl
 **Step 1 — Install the PluginOS plugin** (paste both commands in this chat, in order):
 
 ```
-/plugin marketplace add github:LSDimi/pluginos
+/plugin marketplace add LSDimi/pluginos
 /plugin install pluginos
 ```
 

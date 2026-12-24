@@ -74,7 +74,7 @@ _If none: a single "None" row — do not omit the tier._
 ...
 _If none: "None"._
 
-### P2 — Minor (fix before handoff)
+### P2 — Minor (fix in next sprint)
 | # | Category | Sub-Agent | Location | Issue | Effort | Fix |
 ...
 _If none: "None"._
@@ -101,7 +101,7 @@ _If none: "None"._
 
 **Load additionally:** `${CLAUDE_PLUGIN_ROOT}/skills/shared/knowledge/visual-quality.md`; plus `${CLAUDE_PLUGIN_ROOT}/skills/shared/knowledge/art-direction.md` when the artifact contains photography, illustration, or generated imagery (run its Imagery Review Checklist as part of the audit).
 
-**Optional L3 query:** `Grep pattern="align\|spacing\|visual" path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` for principle backing on specific findings; `Grep pattern="<style name>" path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/visual-styles.csv"` when judging whether a screen's depth/shadow language matches its declared style family.
+**Optional L3 query:** `Grep pattern="align|spacing|visual" path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` for principle backing on specific findings; `Grep pattern="<style name>" path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/visual-styles.csv"` when judging whether a screen's depth/shadow language matches its declared style family.
 
 ### Ask first
 
@@ -130,8 +130,8 @@ _If none: "None"._
 ```
 ## Visual Quality Findings — <Screen Name>
 
-| # | Category | Location | Issue | Severity | Fix |
-|---|----------|----------|-------|----------|-----|
+| # | Category | Sub-Agent | Location | Issue | Severity | Effort | Fix |
+|---|----------|-----------|----------|-------|----------|--------|-----|
 ...
 
 **Overall visual quality:** Needs work / Acceptable / Strong
@@ -178,8 +178,8 @@ _If none: "None"._
 ```
 ## UX Heuristic Findings — <Screen Name>
 
-| # | Heuristic | Location | Issue | Severity | Suggestion |
-|---|-----------|----------|-------|----------|-----------|
+| # | Heuristic | Sub-Agent | Location | Issue | Severity | Effort | Suggestion |
+|---|-----------|-----------|----------|-------|----------|--------|-----------|
 ...
 
 **Cognitive load assessment:** Low / Medium / High — <one sentence reason>
@@ -191,7 +191,7 @@ _If none: "None"._
 
 **Load additionally:** `${CLAUDE_PLUGIN_ROOT}/skills/shared/knowledge/accessibility.md`
 
-**Optional L3 query:** `Grep pattern="form\|touch\|contrast" path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/usability.csv"` for domain-specific accessibility anchors.
+**Optional L3 query:** `Grep pattern="form|touch|contrast" path="${CLAUDE_PLUGIN_ROOT}/skills/shared/data/usability.csv"` for domain-specific accessibility anchors.
 
 ### Ask first
 
@@ -204,14 +204,14 @@ _If none: "None"._
 1. **Obtain the artifact**: Fetch via the configured Figma adapter (see `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`) or read from path.
 2. **Walk the WCAG 2.1 AA checklist** from `accessibility.md` grouped by principle:
    - **Perceivable**: Alt text for non-text content, captions, color not sole means of conveying info, contrast ratios (4.5:1 text, 3:1 UI, 7:1 enhanced for AAA).
-   - **Operable**: Keyboard accessible (all actions reachable via keyboard), focus order logical, focus visible, no keyboard trap, skip links, touch target size (≥44×44px).
+   - **Operable**: Keyboard accessible (all actions reachable via keyboard), focus order logical, focus visible, no keyboard trap, skip links, touch target size: under 24×24px fails AA (2.5.8 Target Size (Minimum), unless the spacing, equivalent, inline, user agent control or essential exception applies); under 44×44px is AAA advice (2.5.5 Target Size (Enhanced)), not an AA failure. With PluginOS, call `check_touch_targets` with `min_size: 24` for AA failures and `min_size: 44` for the AAA advice.
    - **Understandable**: Labels on inputs, error identification and suggestion, consistent navigation, readable language.
    - **Robust**: Semantic structure, ARIA landmarks correct, no ARIA misuse, states exposed.
-3. **Contrast check**: For all text/background pairs visible in the artifact, verify ratios. Flag violations with the specific pair and measured ratio if determinable.
-4. **Keyboard pattern check**: Identify interactive elements. Verify they follow expected keyboard patterns from `accessibility.md` (buttons, links, menus, dialogs, tabs).
-5. **ARIA check**: Are landmark roles present? Are form elements labeled? Are live regions used where status changes occur?
+3. **Contrast check**: For all text/background pairs visible in the artifact, verify ratios. Flag violations with the specific pair and measured ratio if determinable. After `check_contrast` or `validate_ds_compliance`, recompute text of 18–23.9px regular or 14–18.6px bold against 4.5:1: PluginOS treats 18px (14px bold) and up as large, but WCAG large text starts at 24px (about 18.7px bold). Text over a gradient, image, video or layered background is "Not tested", with the reason (`check_contrast` reads only solid fills), never passing, whatever the operation reports. On a flat image (screenshot or export), label every ratio approximate.
+4. **Keyboard pattern check**: Identify interactive elements. Verify they follow expected keyboard patterns from `accessibility.md` (buttons, links, menus, dialogs, tabs). On a flat image, report this as "Not tested": a static image has no keyboard behaviour.
+5. **ARIA check**: Are landmark roles present? Are form elements labeled? Are live regions used where status changes occur? On a flat image, report roles and live regions as "Not tested": an image carries no markup. Visible labels can still be checked.
 6. **Motion a11y**: Does the design use animation? Flag if `prefers-reduced-motion` handling is not addressed. Flag any content that flashes (potential seizure risk).
-7. Assign severity: contrast failures at normal text = P0; keyboard trap = P0; missing label = P1; missing skip link = P2; cosmetic focus ring styling = P3.
+7. Assign severity using the P0–P3 rubric from `ux-heuristics.md`. Grade contrast failures by the text's role and task impact: P0 only when the failure prevents task completion, otherwise P1 or P2. Keyboard trap = P0; missing label = P1; missing skip link = P2; cosmetic focus ring styling = P3.
 
 ### Output format
 
@@ -219,13 +219,13 @@ _If none: "None"._
 ## Accessibility Findings — <Screen Name>
 **Target level:** WCAG 2.1 AA
 
-| # | WCAG Criterion | Location | Issue | Severity | Fix |
-|---|---------------|----------|-------|----------|-----|
+| # | WCAG Criterion | Sub-Agent | Location | Issue | Severity | Effort | Fix |
+|---|---------------|-----------|----------|-------|----------|--------|-----|
 ...
 
 **Contrast failures:** <count>
 **Keyboard issues:** <count>
-**Overall a11y status:** Failing / Needs work / Passing with minor issues / Passing
+**Overall a11y status:** Failing / Needs work / Minor issues only / No failures found in tested criteria
 ```
 
 ---
@@ -247,8 +247,8 @@ _If none: "None"._
 
 **At L3 (Enterprise DS):**
 
-1. Read DS lint results via the configured Figma adapter (see `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`). If using PluginOS, call `run_operation("lint_styles", {scope: "page"})`, `run_operation("lint_detached", {scope: "page"})`, and `run_operation("lint_naming", {scope: "page"})`.
-   Parse the returned results for: `unbound_variables`, `detached_components`, `override_violations`, `naming_issues`.
+1. Read DS lint results via the configured Figma adapter (see `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`). If using PluginOS, set `scope` to `"selection"` when a node is selected, else `"page"`, and call `run_operation("lint_styles", {scope})`, `run_operation("lint_detached", {scope})`, and `run_operation("lint_naming", {scope})`.
+   Parse the returned results: `issues` from `lint_styles` (raw fills, strokes, text and effects), `detached` from `lint_detached`, `unnamed` from `lint_naming`. For overrides, call `run_operation("analyze_overrides")` with the same scope and read `instances` (`overriddenFields`).
 2. Supplement with the manual checklist below for any areas DS lint does not cover.
 
 **At L2 (Generic DS) and L3 manual supplement:**
@@ -259,7 +259,7 @@ _If none: "None"._
 6. **Library version**: Is the DS library version current? Flag if a known update exists.
 7. **Pattern conformance**: Does the design use Patterns (L1) and Squad Patterns (L2) where available, or is it composing ad-hoc when a pattern exists?
 8. **Pre-handoff checklist** per `governance.md`: DS lint run, UX review done, all states designed, responsive breakpoints covered.
-9. Assign severity: detached component = P1; unbound variable = P1; unauthorized override = P1; outdated library = P2; missing state = P2; pattern bypass = P2.
+9. Assign severity using the P0–P3 rubric from `ux-heuristics.md`, with these DS grades: detached component = P1; unbound variable = P1 (deviation from governance, as in `/ds-manage`); unauthorized override = P1; outdated library = P2; missing state = P2; pattern bypass = P2.
 
 ### Output format
 
@@ -268,8 +268,8 @@ _If none: "None"._
 **DS:** <DS name and version>
 **Lint source:** <choose one — if `governance.lint.tool` is set: "DS lint (automated via {{governance.lint.tool}})"; if unset/L2-standard: "Manual checklist (no lint tool configured)">. Never print an empty `{{governance.lint.tool}}` placeholder — branch to the manual-checklist wording when the field is absent.
 
-| # | Category | Component/Element | Issue | Severity | Fix |
-|---|----------|------------------|-------|----------|-----|
+| # | Category | Sub-Agent | Component/Element | Issue | Severity | Effort | Fix |
+|---|----------|-----------|------------------|-------|----------|--------|-----|
 ...
 
 **Compliance summary:** <count> unbound variables, <count> detached components, <count> override violations
@@ -318,8 +318,8 @@ _If none: "None"._
 ```
 ## Motion Review Findings — <Screen/Interaction Name>
 
-| # | Animation | Purpose | Timing | Easing | Issue | Severity | Fix |
-|---|-----------|---------|--------|--------|-------|----------|-----|
+| # | Animation | Sub-Agent | Purpose | Timing | Easing | Issue | Severity | Effort | Fix |
+|---|-----------|-----------|---------|--------|--------|-------|----------|--------|-----|
 ...
 
 **Motion a11y:** prefers-reduced-motion addressed? Yes / No / Partially

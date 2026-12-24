@@ -12,7 +12,7 @@ Non-verbal cues (color, shape, logo, character, sound, packaging) trigger brand 
 - **Anti-pattern:** redesigning a high-fame asset for aesthetic reasons. Recognition built over years erodes in one refresh; a Refresh Strategist "retire" verdict on a Core asset needs business evidence, not taste.
 
 ### Consistency builds mental availability
-Mental availability — the probability a buyer recalls the brand at a buying moment — is built by repeated, undistorted exposure to the same cues. Most tested brand assets (~85%) are not attributable to their brand; repetition, not novelty, closes that gap.
+Mental availability — the probability a buyer recalls the brand at a buying moment — is built by repeated, undistorted exposure to the same cues. In Ipsos/JKR research, only about 15% of brand assets were rated truly distinctive; repetition, not novelty, closes that gap.
 
 - Keep the fixed cues fixed across campaigns, surfaces, and time; vary the message, not the identity.
 - **Anti-pattern:** campaign-by-campaign creative reinvention that drops the fixed cues in favor of novelty.

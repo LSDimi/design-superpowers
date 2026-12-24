@@ -1,6 +1,6 @@
 # Design Superpowers — Team Entry Point
 
-Six Claude Code commands for design teams. Each command is a router that dispatches to inline sub-agents based on your request. All commands adapt to your project's maturity level before acting.
+Six Claude Code design commands, plus `/figma-setup` for the optional Figma connection. Each design command is a router that dispatches to inline modes based on your request. All commands adapt to your project's maturity level before acting.
 
 ---
 
@@ -14,6 +14,7 @@ Six Claude Code commands for design teams. Each command is a router that dispatc
 | `/design` | Design product features using an existing DS or design language — component selection, layout composition, gap detection |
 | `/design-review` | Evaluate designs — UX heuristics, WCAG accessibility, DS compliance, visual quality, motion |
 | `/map-design` | Extract design language from any artifact (screenshot, Figma, URL) and generate a `DESIGN.md` |
+| `/figma-setup` | Install and check the optional PluginOS connection for live Figma work |
 
 **L3 Enterprise specializations** (invoked automatically at L3 — not called directly):
 
@@ -46,7 +47,7 @@ Six Claude Code commands for design teams. Each command is a router that dispatc
 └──────────────────────┬──────────────────────────────────┘
                        │
 ┌──────────────────────▼──────────────────────────────────┐
-│  L2 — Domain Knowledge (loaded per sub-agent)           │
+│  L2 — Domain Knowledge (loaded per mode)                │
 │  skills/shared/knowledge/                               │
 │  governance · component-patterns · token-architecture   │
 │  color-theory · typography · layout · motion            │
@@ -88,15 +89,13 @@ Commands announce the detected level at the start of every session: "Detected ma
 
 ## Plans and Specs
 
-- **Implementation plan:** `docs/superpowers/plans/2026-04-09-universal-design-plugin.md`
-- **Architecture spec:** `docs/superpowers/specs/2026-04-09-universal-design-plugin-design.md`
 - **Project overview:** `CLAUDE.md` (repo root)
 
 ## MCP Integrations
 
 | MCP | Status | Purpose |
 |-----|--------|---------|
-| PluginOS | Required | Primary Figma integration — token-efficient agent-native tools (lint, contrast, exports, audits). Installed as a peer Claude Code plugin via `/plugin install pluginos`. |
+| PluginOS | Optional, for live Figma | Primary Figma integration — token-efficient agent-native tools (lint, contrast, exports, audits). Installed as a peer Claude Code plugin via `/plugin install pluginos`. |
 | Figma MCP | Optional | Manual-override only; used for the four documented exceptions in `skills/shared/figma-adapter.md` (Code Connect mapping, `get_design_context` for code generation, visual screenshot, last-resort fallback). |
 | Shortcut MCP | Needs setup | Ticket lifecycle, changelogs, comments |
 
@@ -104,5 +103,5 @@ Commands announce the detected level at the start of every session: "Detected ma
 
 | Plugin | Purpose |
 |--------|---------|
-| PluginOS Bridge | Required Figma-side install (the MCP transport). Install from Figma Community: https://www.figma.com/community/plugin/1626608701431483287 |
+| PluginOS Bridge | Figma-side install for live Figma (the MCP transport). Install from Figma Community: https://www.figma.com/community/plugin/1626608701431483287 |
 | DS lint | DS-specific lint plugin; configured via `.ds-context.md` `governance.lint.tool` |

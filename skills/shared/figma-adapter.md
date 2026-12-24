@@ -1,6 +1,6 @@
 # Figma Adapter — Routing Brain
 
-> Single source of truth for how design-superpowers talks to Figma. Every sub-agent that needs a Figma operation references this file. Sub-agents do NOT call `mcp__pluginos__*` or `mcp__Figma__*` tools directly outside the rules below.
+> Single source of truth for how design-superpowers talks to Figma. Every sub-agent that needs a Figma operation references this file. Sub-agents do NOT call PluginOS or Figma MCP tools directly outside the rules below. Figma MCP tools are named here without a server prefix; use whatever prefix the session exposes.
 
 ## When to use this
 
@@ -15,22 +15,23 @@ Any time a sub-agent workflow needs to:
 Run this check before the first Figma call in any workflow:
 
 ```
-1. Read .ds-context.md → figma.adapter field
-   (No .ds-context.md file at all — always true at L0/L1 — counts as "unset".)
-2. Route:
-   ├── "pluginos"  → confirm mcp__pluginos__* tools are available, then proceed
-   ├── "figma-mcp" → user has manually opted into the fallback; proceed via Figma MCP
-   └── unset       → run the install pitch (see "Install pitch" below)
+1. Check whether PluginOS tools are available (`mcp__pluginos__*` or `mcp__plugin_pluginos_pluginos__*`).
+2. Read .ds-context.md → figma.adapter field
+   (No .ds-context.md file at all counts as "unset".)
+3. Route:
+   ├── "figma-mcp"                  → user has manually opted into the fallback; proceed via Figma MCP
+   ├── PluginOS tools available     → call get_status; if connected, proceed, even when the field is unset
+   └── PluginOS tools not available → run the install pitch (see "Install pitch" below)
 ```
 
-If `figma.adapter: pluginos` is set but `mcp__pluginos__*` tools are NOT available in this session, treat it as if the field were unset and re-run the install pitch.
+PluginOS tools carry the `mcp__pluginos__` prefix, or `mcp__plugin_pluginos_pluginos__` when installed as a plugin. Accept either; `mcp__pluginos__*` in this file means both. If `get_status` returns disconnected, follow "Connection troubleshooting".
 
-### Unset adapter (L0/L1) — do not imply an inspection that can't run
+### Unset adapter — do not imply an inspection that can't run
 
-At L0/L1 there is no `.ds-context.md`, so the adapter is **always unset**. A sub-agent that needs Figma data here must **explicitly pick one of two paths and say which** — never silently "inspect the Figma file" as if a bridge were configured:
+An unset adapter does not mean Figma is unavailable: check for the tools first. When PluginOS tools are absent, a sub-agent that needs Figma data must **explicitly pick one of two paths and say which** — never silently "inspect the Figma file" as if a bridge were configured:
 
 - **Pitch it:** run the install pitch (or nudge `/figma-setup`) so the user can connect PluginOS, then inspect for real; **or**
-- **Proceed without live inspection:** work from DESIGN.md / user-provided screenshots only, and state that findings are not backed by a live Figma read (e.g. "no adapter configured — usage/instance counts are inferred from DESIGN.md, not measured").
+- **Proceed without live inspection:** work from DESIGN.md / user-provided screenshots only, and state that findings are not backed by a live Figma read (e.g. "PluginOS not available — usage/instance counts are inferred from DESIGN.md, not measured").
 
 Pick the pitch when the task genuinely needs live file data (adoption counts, drift, real style usage); pick proceed-without when DESIGN.md is sufficient. State the choice in the output.
 
@@ -38,26 +39,27 @@ Pick the pitch when the task genuinely needs live file data (adoption counts, dr
 
 Once PluginOS is connected:
 
-1. **Always call `mcp__pluginos__get_status` first** to confirm the bridge plugin is connected. If it returns disconnected, follow "Connection troubleshooting" — do NOT silently fall back to `mcp__Figma__*`.
+1. **Always call `mcp__pluginos__get_status` first** to confirm the bridge plugin is connected. If it returns disconnected, follow "Connection troubleshooting" — do NOT silently fall back to Figma MCP tools.
 2. **Use `mcp__pluginos__run_operation`** for any registered operation (lint, contrast, exports, audits, inspections — see Tool mapping below).
 3. **Use `mcp__pluginos__execute_figma`** for arbitrary plugin scripts when no registered op fits.
-4. **Only use `mcp__Figma__*`** for the enumerated exceptions in the next section.
+4. **Only use Figma MCP tools** for the enumerated exceptions in the next section.
 5. **Never interleave** PluginOS and Figma MCP within a single Figma task — pick one path per request.
 
-## Enumerated exceptions (the only times `mcp__Figma__*` is allowed)
+## Enumerated exceptions (the only times Figma MCP tools are allowed)
 
-`mcp__Figma__*` tools are allowed in exactly these four cases:
+Figma MCP tools are allowed in exactly these three cases:
 
-1. **Figma Code Connect mapping** — `mcp__Figma__add_code_connect_map`, `mcp__Figma__get_code_connect_map`, `mcp__Figma__create_design_system_rules`. PluginOS does not own this surface.
+1. **Figma Code Connect mapping** — `add_code_connect_map`, `get_code_connect_map`, `create_design_system_rules`. PluginOS does not own this surface.
 2. **`get_design_context` for code generation** — when the user explicitly asks for design-to-code generation against a node.
-3. **Visual screenshot of a node or frame** — `mcp__Figma__get_screenshot`. PluginOS does not expose a screenshot operation; if a sub-agent needs a visual render (e.g. for visual-quality review), use this Figma MCP call. Prefer `mcp__pluginos__execute_figma` for any non-screenshot inspection that PluginOS can handle.
-4. **Last-resort fallback** — PluginOS returns `no_operation_available` AND `execute_figma` cannot reasonably do the job. Report the gap to the user before falling back.
+3. **Last-resort fallback** — PluginOS returns `no_operation_available` AND `execute_figma` cannot reasonably do the job, or the `screenshot` operation is unavailable or fails (use `get_screenshot`). Report the gap to the user before falling back.
 
 In all other cases, route through PluginOS.
 
-## Install pitch (shown when `figma.adapter` is unset OR PluginOS tools are missing)
+**Screenshots:** call `run_operation('screenshot', {node_id, max_size})` (PNG, longest side up to 1600px). If that is not possible, use `get_screenshot`. If neither is available, ask the user for an exported PNG, and mark visual checks "Not tested" with the reason until you have one.
 
-Halt the workflow and emit this message verbatim. Then ask the user to install and re-run the original command.
+## Install pitch (shown when PluginOS tools are missing)
+
+If the command has a path without Figma (DESIGN.md, a screenshot, a description), emit this message verbatim once, then continue on that path without waiting, and report what was skipped as "Not tested" with the reason. If no such path exists, halt the workflow, emit this message verbatim, and ask the user to install and re-run the original command.
 
 > **Maintenance note:** Steps 1–3 of the pitch below are verbatim-identical to `${CLAUDE_PLUGIN_ROOT}/skills/figma-setup/SKILL.md`. Keep them in sync when editing — only the closing line and the placement of the "Figma integration setup" heading (above vs inside the displayed block) legitimately differ.
 
@@ -70,7 +72,7 @@ Figma work in design-superpowers uses **PluginOS** — a separate Claude Code pl
 **Step 1 — Install the PluginOS plugin** (paste both commands in this chat, in order):
 
 ```
-/plugin marketplace add github:LSDimi/pluginos
+/plugin marketplace add LSDimi/pluginos
 /plugin install pluginos
 ```
 
@@ -111,7 +113,7 @@ If `mcp__pluginos__get_status` returns disconnected:
 1. Tell the user: "PluginOS is installed but the Bridge plugin isn't running in Figma Desktop."
 2. Direct them to: https://www.figma.com/community/plugin/1626608701431483287 — install if missing, then run from Plugins menu in Figma.
 3. After they confirm the Bridge plugin is open, re-call `mcp__pluginos__get_status`.
-4. Do NOT fall back to `mcp__Figma__*` to "make it work anyway" — that's the silent-precedence-break the iron rule forbids.
+4. Do NOT fall back to Figma MCP tools to "make it work anyway" — that's the silent-precedence-break the iron rule forbids.
 
 ## Tool mapping
 
@@ -121,12 +123,13 @@ If `mcp__pluginos__get_status` returns disconnected:
 |---|---|
 | Confirm bridge connected | `mcp__pluginos__get_status` (always first) |
 | Discover available operations | `mcp__pluginos__list_operations` |
-| Inspect component / find instances | `mcp__pluginos__run_operation("find_instances", {scope: "selection"})` |
-| Run DS lint | `mcp__pluginos__run_operation("lint_styles", {scope: "page"})`, then `"lint_detached"` and `"lint_naming"` sequentially |
+| Inspect component / find instances | `mcp__pluginos__run_operation("find_instances", {name: "<component name>"})` or `{component_key: "<key>"}` (scans the current page) |
+| Run DS lint | `mcp__pluginos__run_operation("lint_styles", {scope})`, then `"lint_detached"` and `"lint_naming"` sequentially; `scope` is `"selection"` when a node is selected, else `"page"` |
 | Check contrast (WCAG) | `mcp__pluginos__run_operation("check_contrast", {scope: "page"})` |
 | Audit spacing | `mcp__pluginos__run_operation("audit_spacing", {scope: "page"})` |
+| Screenshot a node or frame | `mcp__pluginos__run_operation("screenshot", {node_id, max_size})` |
 | List variables / tokens | `mcp__pluginos__run_operation("list_variables", {})` |
-| Export tokens | `mcp__pluginos__run_operation("export_tokens", {format: "json"})` |
+| Export tokens | `mcp__pluginos__run_operation("export_tokens", {})` (Tokens Studio style; local collections only; colours converted to hex, aliases left raw) |
 | Extract palette | `mcp__pluginos__run_operation("extract_palette", {scope: "page"})` |
 | Audit typography | `mcp__pluginos__run_operation("audit_text_styles", {scope: "page"})` |
 | Find non-style colors | `mcp__pluginos__run_operation("find_non_style_colors", {scope: "page"})` |
@@ -134,14 +137,14 @@ If `mcp__pluginos__get_status` returns disconnected:
 | Extract CSS / preview | `mcp__pluginos__run_operation("extract_css", {scope: "selection"})` |
 | Custom / one-off logic | `mcp__pluginos__execute_figma("return <figma.* script>")` |
 
-### Figma MCP (only for the four enumerated exceptions)
+### Figma MCP (only for the three enumerated exceptions)
 
-| Exception | Figma MCP call |
+| Exception or fallback | Figma MCP call |
 |---|---|
-| Code Connect mapping | `mcp__Figma__add_code_connect_map`, `mcp__Figma__get_code_connect_map`, `mcp__Figma__create_design_system_rules` |
-| `get_design_context` for code generation (user-requested) | `mcp__Figma__get_design_context` |
-| Visual screenshot of a node or frame | `mcp__Figma__get_screenshot` |
-| Last-resort fallback (PluginOS gap) | Whichever `mcp__Figma__*` call fits — report the gap to the user first |
+| Code Connect mapping | `add_code_connect_map`, `get_code_connect_map`, `create_design_system_rules` |
+| `get_design_context` for code generation (user-requested) | `get_design_context` |
+| Screenshot fallback (`screenshot` operation unavailable) | `get_screenshot` |
+| Last-resort fallback (PluginOS gap) | Whichever Figma MCP call fits — report the gap to the user first |
 
 ## Scope resolution
 
@@ -155,5 +158,5 @@ Before any PluginOS run_operation call, decide scope from the user intent:
 ## Changing the adapter
 
 User can change their choice at any time by editing `figma.adapter` in `.ds-context.md`:
-- Remove the field → install pitch fires on next Figma action
+- Remove the field → detection re-runs on the next Figma action (the install pitch fires only if PluginOS tools are missing)
 - Set to `figma-mcp` → manual opt-out (allowed but never auto-written; you'll be on the Figma MCP path with no PluginOS routing)

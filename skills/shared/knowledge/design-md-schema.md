@@ -44,7 +44,7 @@
 |-------|-------|-------|
 | `neutral-0` | #FAFAFA | Page background |
 | `neutral-10` | #F0F0F0 | Subtle surface |
-| `neutral-40` | #9E9E9E | Placeholder, disabled |
+| `neutral-40` | #6B6B6B | Placeholder, disabled |
 | `neutral-70` | #424242 | Secondary text |
 | `neutral-90` | #1A1A1A | Primary text |
 
@@ -73,15 +73,15 @@
 - Mono (if used): [Font name], [fallback stack]
 
 **Type scale:**
-| Token | Size | Weight | Line height | Usage |
+| Token | Size (px at 16px root) | Weight | Line height | Usage |
 |-------|------|--------|-------------|-------|
-| `text-xs` | 11px | 400 | 1.4 | Captions, metadata |
-| `text-sm` | 13px | 400 | 1.5 | Helper text, secondary |
-| `text-base` | 16px | 400 | 1.6 | Body copy |
-| `text-lg` | 20px | 500 | 1.4 | Card intro, emphasized body |
-| `text-xl` | 25px | 600 | 1.3 | Section heading (h3) |
-| `text-2xl` | 31px | 700 | 1.2 | Page heading (h2) |
-| `text-3xl` | 39px | 700 | 1.1 | Display heading (h1) |
+| `text-xs` | 0.6875rem (11px) | 400 | 1.4 | Captions, metadata |
+| `text-sm` | 0.8125rem (13px) | 400 | 1.5 | Helper text, secondary |
+| `text-base` | 1rem (16px) | 400 | 1.6 | Body copy |
+| `text-lg` | 1.25rem (20px) | 500 | 1.4 | Card intro, emphasized body |
+| `text-xl` | 1.5625rem (25px) | 600 | 1.3 | Section heading (h3) |
+| `text-2xl` | 1.9375rem (31px) | 700 | 1.2 | Page heading (h2) |
+| `text-3xl` | 2.4375rem (39px) | 700 | 1.1 | Display heading (h1) |
 
 ---
 
@@ -120,9 +120,9 @@
 | Token | Value | Usage |
 |-------|-------|-------|
 | `shadow-none` | none | Flat surfaces |
-| `shadow-sm` | 0 1px 3px rgba(0,0,0,0.12) | Cards, inputs |
-| `shadow-md` | 0 4px 12px rgba(0,0,0,0.15) | Dropdowns, popovers |
-| `shadow-lg` | 0 8px 24px rgba(0,0,0,0.18) | Modals, dialogs |
+| `shadow-sm` | 0 1px 3px rgba(23,28,41,0.12) | Cards, inputs |
+| `shadow-md` | 0 4px 12px rgba(23,28,41,0.15) | Dropdowns, popovers |
+| `shadow-lg` | 0 8px 24px rgba(23,28,41,0.18) | Modals, dialogs |
 
 **Layering order (z-index):**
 - Base content: 0
@@ -196,12 +196,12 @@
 
 **Section 9 — Agent Prompt Guide** is the contract between this file and every agent that reads it. Invariants are non-negotiable rules that agents must not override. Open questions flag gaps so agents don't silently fill them with assumptions — they ask instead.
 
-**Section 10 — Motion (optional).** Document motion as tokens, not adjectives. A duration scale (`fast` 100ms, `base` 200ms, `slow` 300ms), an easing set (standard/entrance/exit curves), and 2–4 signature transitions (what animates on route change, modal open, list reorder). Always state the **`prefers-reduced-motion` rule** (what degrades to no-animation). Prefer animating `transform`/`opacity` over layout properties.
+**Section 10 — Motion (optional).** Document motion as tokens, not adjectives. A duration scale (`duration-micro` 100ms, `duration-small` 200ms, `duration-medium` 300ms, `duration-large` 500ms), an easing set (standard/entrance/exit curves), and 2–4 signature transitions (what animates on route change, modal open, list reorder). Always state the **`prefers-reduced-motion` rule** (what degrades to no-animation). Prefer animating `transform`/`opacity` over layout properties.
 
 ```markdown
 ## Motion
-**Durations:** fast 100ms · base 200ms · slow 300ms
-**Easing:** standard cubic-bezier(0.2,0,0,1); entrance …; exit …
+**Durations:** duration-micro 100ms · duration-small 200ms · duration-medium 300ms · duration-large 500ms
+**Easing:** ease-in-out cubic-bezier(0.4,0,0.2,1); entrance ease-out cubic-bezier(0,0,0.2,1); exit ease-in cubic-bezier(0.4,0,1,1)
 **Signature transitions:** <what animates, when>
 **Reduced motion:** honor prefers-reduced-motion — replace movement with instant/opacity-only.
 ```

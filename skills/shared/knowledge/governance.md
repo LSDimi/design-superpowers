@@ -44,9 +44,10 @@ Breaking DS rules is ONLY acceptable during DS Producer discovery and iteration 
 ## Deprecation
 
 1. Run analytics to assess usage across all library consumers
-2. Remove from related files and patterns (unlink dependencies first)
+2. Mark the component deprecated and name its replacement
 3. Notify consumers with migration path (minimum 1 sprint lead time for Major)
-4. Delete the component after migration window
+4. After the migration window, migrate remaining uses (unlink dependencies first) and re-count usage
+5. Show the remaining consumers and get explicit confirmation, then remove the component. Never remove it while usage is nonzero or unmeasured
 
 ## Consumption Rules
 

@@ -18,22 +18,32 @@ Primitive → Semantic → Component
 
 ## Naming Convention
 
-Pattern: `<category>.<property>.<role>.<state>.<scale>`
+Patterns by tier (brackets mark optional segments):
 
-| Segment | Optional? | Examples |
-|---------|-----------|---------|
-| `category` | No | `color`, `space`, `size`, `radius`, `shadow`, `font`, `duration` |
-| `property` | No | `bg`, `text`, `border`, `icon`, `outline` |
-| `role` | No | `primary`, `secondary`, `danger`, `success`, `neutral` |
-| `state` | Yes | `default`, `hover`, `active`, `disabled`, `focus` |
-| `scale` | Yes | `sm`, `md`, `lg`; or `100`–`900` for primitives |
+| Tier | Pattern | Example |
+|------|---------|---------|
+| Primitive | `<category>.<family>.<scale>` | `color.blue.500`, `space.inset.md` |
+| Semantic | `<category>.<property>.<role>[.<state>]` | `color.bg.primary.hover` |
+| Component | `<component>.<property>.<role>[.<state>]` | `button.bg.primary.hover` |
+
+| Segment | Examples |
+|---------|----------|
+| `category` | `color`, `space`, `size`, `radius`, `shadow`, `font`, `duration` |
+| `family` | `blue`, `gray`, `inset` |
+| `component` | `button`, `input` |
+| `property` | `bg`, `text`, `border`, `icon`, `outline`, `action` |
+| `role` | `primary`, `secondary`, `danger`, `success`, `neutral`, `surface` |
+| `state` | `default`, `hover`, `active`, `disabled`, `focus` |
+| `scale` | `sm`, `md`, `lg`; or `100`–`900` for primitives |
 
 **Examples:**
-- `color.bg.primary` → semantic, no state
+- `color.bg.primary.$root` → semantic base value (`color.bg.primary` is a group)
 - `color.bg.primary.hover` → semantic with state
 - `color.blue.500` → primitive (value-named)
 - `space.inset.md` → spacing primitive
-- `button.bg.primary.hover` → component token
+- `button.bg.primary.hover` → component token (its base value is `button.bg.primary.$root`)
+
+A name is either a token or a group, never both. When a token has variants, make it a group and put the base value in `$root`. Token and group names cannot contain `.`, `{` or `}`, and cannot start with `$` (the reserved `$root` is the exception used here).
 
 ## Collection Structure
 
@@ -48,7 +58,7 @@ Organize tokens into collections by category:
 | `radius` | Border radius scale (none, sm, md, lg, full) |
 | `shadow` | Elevation levels (0–5) with shadow values |
 | `duration` | Animation timing tokens (micro, small, medium, large) |
-| `easing` | Named easing curves (ease-in, ease-out, spring) |
+| `easing` | Named easing curves (ease-in, ease-out) as `cubicBezier`; spring is not a `cubicBezier` and has no DTCG type, so keep its parameters in `$extensions`, or label a curve as an approximation |
 
 ## Dark Mode Strategy
 
@@ -73,12 +83,32 @@ Once an architecture is finalized, tokens need a canonical serialization so desi
 
 | Format | What it is | Use when |
 |--------|-----------|----------|
-| **W3C Design Tokens (DTCG)** — `$value`/`$type` JSON | The emerging standard; tool-neutral | Default recommendation for a new DS that wants longevity and portability |
+| **W3C Design Tokens (DTCG)** — `$value`/`$type` JSON | Stable since version 2025.10 (the first stable version); tool-neutral | Default recommendation for a new DS that wants longevity and portability |
 | **Tokens Studio** JSON | Figma-plugin format; supports aliases, themes, math | You author/sync tokens **inside Figma** and push to code — closest to the Figma-variables mental model |
 | **Style Dictionary** | Amazon's build system; consumes DTCG/JSON, emits per-platform (CSS vars, iOS, Android, JS) | You need multi-platform code outputs from one source |
 | **Figma variables (native)** | Variables + modes in the file | The Figma file is source of truth; export via the adapter (`export_tokens`) |
 
-**Sync direction:** name the source of truth (usually Figma variables **or** a tokens repo — not both authoring independently). Downstream consumers derive from it. If both sides author, you need a reconciliation/drift workflow (see `/map-design` Reconcile mode). Primitive values resolve to hex; semantic tokens should serialize as **aliases/references** (`{color.brand.500}`), not resolved values, so a rename propagates.
+**Sync direction:** name the source of truth (usually Figma variables **or** a tokens repo — not both authoring independently). Downstream consumers derive from it. If both sides author, you need a reconciliation/drift workflow (see `/map-design` Reconcile mode). Primitive colours are DTCG colour objects (with an optional `hex` fallback); semantic tokens should serialize as **aliases/references** (`{color.brand.500}`), not resolved values, so a rename propagates.
+
+DTCG value shapes (colour, dimension, alias):
+
+```json
+{
+  "color": {
+    "blue": {
+      "500": { "$type": "color", "$value": { "colorSpace": "srgb", "components": [0.231, 0.51, 0.965], "hex": "#3b82f6" } }
+    },
+    "action": {
+      "primary": { "$type": "color", "$value": "{color.blue.500}" }
+    }
+  },
+  "space": {
+    "inset": {
+      "md": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } }
+    }
+  }
+}
+```
 
 ## Anti-Patterns
 

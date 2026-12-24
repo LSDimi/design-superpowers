@@ -54,7 +54,7 @@ YAML frontmatter for structured fields. Optional prose body for free-form notes.
 | `governance.tier` | enum | no | `"lightweight"` | `lightweight`, `standard`, or `enterprise`. Enterprise activates full cascade + lint gates. |
 | `governance.cascade` | array of strings | no | `[]` | Ordered list of publish stages. Each stage must pass QA before the next publishes. Typical enterprise cascade: `["Foundations", "Components", "Patterns (L1)", "Squad Patterns (L2)", "Final files"]`. Note: the field is `cascade`, not `cascade_order`. |
 | `governance.lint.tool` | string | no | `"none"` | Lint plugin or tool name (e.g. "ds-lint", "stylelint-ds"). |
-| `governance.lint.command` | string | no | — | CLI command to run lint (e.g. "npx @acme/ds-lint"). |
+| `governance.lint.command` | string | no | — | CLI command to run lint (e.g. "ds-lint"). |
 | `governance.docs.tool` | enum | no | `"none"` | `uspec`, `storybook`, `zeroheight`, `custom`, or `none`. |
 | `governance.docs.repo` | string | no | — | Docs tool repo or URL. |
 | `governance.contribution_process` | string | no | — | Path or URL to contribution guide. |

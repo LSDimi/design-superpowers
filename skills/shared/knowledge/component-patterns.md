@@ -92,7 +92,7 @@ Behavior and accessibility come from composable primitives; styling is a separat
 
 - **Fluid by default:** Components stretch to fill their container unless a max-width is set.
 - **Breakpoint strategy:** Define at the Pattern/Template level, not inside components — components should be layout-agnostic.
-- **Touch targets:** Minimum 44×44px interactive area (WCAG 2.5.5).
+- **Touch targets:** At least 24×24px (WCAG 2.5.8, AA); 44×44px recommended.
 - **Density modes:** Support `compact|default|comfortable` via a density token or context prop, not hardcoded padding.
 
 ## Composition Patterns
