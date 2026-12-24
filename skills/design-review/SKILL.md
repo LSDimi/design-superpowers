@@ -111,7 +111,7 @@ _If none: "None"._
 ### Workflow
 
 1. **Obtain the artifact**: If Figma link provided, fetch via the configured Figma adapter (see `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`). If screenshot, read via Read tool. If description only, note limited inspection capability.
-2. **Run the squint test**: Blur your view of the layout mentally. Is the primary hierarchy immediately apparent? Are there competing focal points?
+2. **Run the prominence ranking** from `visual-quality.md`: for each main element, note size, weight and contrast against its background, then rank them. Do the intended primary elements come out on top? Are there competing focal points?
 3. **Run the 3-second test**: After 3 seconds of viewing, can you identify: what this page is, what the primary action is, and where to start reading?
 4. **Run the grayscale test**: Does the design work without color? Is hierarchy expressed through size, weight, and position — not color alone?
 5. **Alignment audit** using `visual-quality.md` rules:
@@ -171,7 +171,7 @@ _If none: "None"._
    - Germane load: Does the design help the user build a correct mental model?
 4. **IA check**: Discoverability (can the user find key actions?), findability (can the user re-find items?), scanability (is the hierarchy clear at a glance?), predictability (does the design behave as expected?).
 5. **At L1**: Cross-check against DESIGN.md "Do's and Don'ts" section if it exists.
-6. Assign severity per heuristic finding using the P0–P3 rubric. Use the finding table format from `ux-heuristics.md`.
+6. Assign severity per heuristic finding using the P0–P3 rubric. Use the finding table format from `ux-heuristics.md`, with the Sub-Agent and Effort columns shown in the output format below.
 
 ### Output format
 
@@ -217,7 +217,7 @@ _If none: "None"._
 
 ```
 ## Accessibility Findings — <Screen Name>
-**Target level:** WCAG 2.1 AA
+**Target level:** WCAG 2.1 AA, plus WCAG 2.2 criteria 2.4.11 and 2.5.8
 
 | # | WCAG Criterion | Sub-Agent | Location | Issue | Severity | Effort | Fix |
 |---|---------------|-----------|----------|-------|----------|--------|-----|
@@ -247,7 +247,7 @@ _If none: "None"._
 
 **At L3 (Enterprise DS):**
 
-1. Read DS lint results via the configured Figma adapter (see `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`). If using PluginOS, set `scope` to `"selection"` when a node is selected, else `"page"`, and call `run_operation("lint_styles", {scope})`, `run_operation("lint_detached", {scope})`, and `run_operation("lint_naming", {scope})`.
+1. Read DS lint results via the configured Figma adapter (see `${CLAUDE_PLUGIN_ROOT}/skills/shared/figma-adapter.md`). If using PluginOS, decide `scope` by "Scope resolution" in that file (`"selection"` for a request about the selected node, `"page"` for the page; ask when a node is selected and the request is generic), and call `run_operation("lint_styles", {scope})`, `run_operation("lint_detached", {scope})`, and `run_operation("lint_naming", {scope})`.
    Parse the returned results: `issues` from `lint_styles` (raw fills, strokes, text and effects), `detached` from `lint_detached`, `unnamed` from `lint_naming`. For overrides, call `run_operation("analyze_overrides")` with the same scope and read `instances` (`overriddenFields`).
 2. Supplement with the manual checklist below for any areas DS lint does not cover.
 
@@ -259,7 +259,7 @@ _If none: "None"._
 6. **Library version**: Is the DS library version current? Flag if a known update exists.
 7. **Pattern conformance**: Does the design use Patterns (L1) and Squad Patterns (L2) where available, or is it composing ad-hoc when a pattern exists?
 8. **Pre-handoff checklist** per `governance.md`: DS lint run, UX review done, all states designed, responsive breakpoints covered.
-9. Assign severity using the P0–P3 rubric from `ux-heuristics.md`, with these DS grades: detached component = P1; unbound variable = P1 (deviation from governance, as in `/ds-manage`); unauthorized override = P1; outdated library = P2; missing state = P2; pattern bypass = P2.
+9. Assign severity using the P0–P3 rubric from `ux-heuristics.md`, with these DS grades: detached component = P1; unbound variable = P1 (deviation from governance); unauthorized override = P1; outdated library = P2; missing state = P2; pattern bypass = P2.
 
 ### Output format
 

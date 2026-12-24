@@ -33,7 +33,7 @@ An unset adapter does not mean Figma is unavailable: check for the tools first. 
 - **Pitch it:** run the install pitch (or nudge `/figma-setup`) so the user can connect PluginOS, then inspect for real; **or**
 - **Proceed without live inspection:** work from DESIGN.md / user-provided screenshots only, and state that findings are not backed by a live Figma read (e.g. "PluginOS not available — usage/instance counts are inferred from DESIGN.md, not measured").
 
-Pick the pitch when the task genuinely needs live file data (adoption counts, drift, real style usage); pick proceed-without when DESIGN.md is sufficient. State the choice in the output.
+Pick the pitch when the task genuinely needs live file data (adoption counts, drift, real style usage); pick proceed-without when DESIGN.md is sufficient, and still show the install pitch once on the way, as "Install pitch" below says. State the choice in the output.
 
 ## Iron rule — PluginOS strictly preferred
 
@@ -43,7 +43,7 @@ Once PluginOS is connected:
 2. **Use `mcp__pluginos__run_operation`** for any registered operation (lint, contrast, exports, audits, inspections — see Tool mapping below).
 3. **Use `mcp__pluginos__execute_figma`** for arbitrary plugin scripts when no registered op fits.
 4. **Only use Figma MCP tools** for the enumerated exceptions in the next section.
-5. **Never interleave** PluginOS and Figma MCP within a single Figma task — pick one path per request.
+5. **Never interleave** PluginOS and Figma MCP within a single Figma task — pick one path per request. The enumerated exceptions below are the only crossings.
 
 ## Enumerated exceptions (the only times Figma MCP tools are allowed)
 
@@ -114,6 +114,7 @@ If `mcp__pluginos__get_status` returns disconnected:
 2. Direct them to: https://www.figma.com/community/plugin/1626608701431483287 — install if missing, then run from Plugins menu in Figma.
 3. After they confirm the Bridge plugin is open, re-call `mcp__pluginos__get_status`.
 4. Do NOT fall back to Figma MCP tools to "make it work anyway" — that's the silent-precedence-break the iron rule forbids.
+5. If the command has a path without Figma (DESIGN.md, a screenshot, a description), do not wait for the bridge: continue on that path and report what was skipped as "Not tested" with the reason.
 
 ## Tool mapping
 
@@ -124,7 +125,7 @@ If `mcp__pluginos__get_status` returns disconnected:
 | Confirm bridge connected | `mcp__pluginos__get_status` (always first) |
 | Discover available operations | `mcp__pluginos__list_operations` |
 | Inspect component / find instances | `mcp__pluginos__run_operation("find_instances", {name: "<component name>"})` or `{component_key: "<key>"}` (scans the current page) |
-| Run DS lint | `mcp__pluginos__run_operation("lint_styles", {scope})`, then `"lint_detached"` and `"lint_naming"` sequentially; `scope` is `"selection"` when a node is selected, else `"page"` |
+| Run DS lint | `mcp__pluginos__run_operation("lint_styles", {scope})`, then `"lint_detached"` and `"lint_naming"` sequentially; `scope` per "Scope resolution" below: `"selection"` for a request about the selected node, `"page"` for the page |
 | Check contrast (WCAG) | `mcp__pluginos__run_operation("check_contrast", {scope: "page"})` |
 | Audit spacing | `mcp__pluginos__run_operation("audit_spacing", {scope: "page"})` |
 | Screenshot a node or frame | `mcp__pluginos__run_operation("screenshot", {node_id, max_size})` |

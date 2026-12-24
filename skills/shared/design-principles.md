@@ -53,7 +53,7 @@
 2. Mark the component deprecated and name its replacement
 3. Notify consumers with migration path (minimum 1 sprint lead time for Major)
 4. After the migration window, migrate remaining uses (unlink dependencies first) and re-count usage
-5. Show the remaining consumers and get explicit confirmation, then remove the component. Never remove it while usage is nonzero or unmeasured
+5. Show the remaining consumers and get explicit confirmation, then remove the component. Never remove it while usage is nonzero or unmeasured (a count that leaves pages, files or repositories uncovered is unmeasured)
 
 ### Communication Cadence
 Regular meetings (weekly/bi-weekly): Refinement, Retro, Demo, Governance, Handoff, Office Hours, Vision. Analytics reports every Monday (per Squad + global).
@@ -104,7 +104,7 @@ Breaking DS rules is ONLY acceptable during DS Producer discovery and iteration 
 - Dark mode applied to test frames
 
 **Demo Area:**
-- Property table generated (Prostar plugin)
+- Property table generated (with the Prostar plugin if the team uses it)
 - Overflow behavior explained if applicable
 - Max width described if applicable
 - Component version removed from frame names

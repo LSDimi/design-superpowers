@@ -9,7 +9,7 @@ Run these checks in order. Stop at the first match:
 1. Check if `.ds-context.md` exists at the project root.
 2. If it exists: Read the YAML frontmatter.
    - If `ds.maturity` is `enterprise` OR `governance.tier` is `enterprise` → **L3 Enterprise DS**
-   - Otherwise, if `ds.maturity` is `greenfield` → **L0 Greenfield**
+   - Otherwise, if `ds.maturity` is `greenfield` → go to step 3 (**L0 Greenfield**, or L1 once a `DESIGN.md` exists)
    - Otherwise, if `ds.maturity` is `defined` → **L1 Design language defined**
    - Otherwise, if it has any `ds.*` field or at least one entry in `figma.libraries` → **L2 Has design system**
    - Otherwise (for example, only `figma.adapter` and `figma.status`) → go to step 3, as if the file did not exist

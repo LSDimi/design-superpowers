@@ -39,7 +39,7 @@ Normalize both sides before comparison: lowercase, strip weight/style words (hai
 
 When a context row, style recipe, or archetype names a typography *class* ("old-style serif", "geometric sans", "condensed athletic"), resolve it deterministically:
 
-1. Grep `${CLAUDE_PLUGIN_ROOT}/skills/shared/data/typography-styles.csv` for the class. When you know the class name, anchor to the row start (Grep with `-i` and the pattern `^"?Humanist Sans"?,`) so sibling rows ("Geometric Sans", "Neo-Grotesque Sans") don't collide; use unanchored keyword grep only for discovery (rows carry synonyms and serves-hooks as keywords).
+1. Grep `${CLAUDE_PLUGIN_ROOT}/skills/shared/data/typography-styles.csv` for the class. When you know the class name, anchor to the row start (Grep with `-i` and the pattern `^"?Humanist Sans`) so sibling rows ("Geometric Sans", "Neo-Grotesque Sans") don't collide; use unanchored keyword grep only for discovery (rows carry synonyms and serves-hooks as keywords).
 2. Walk the row's **ranked candidates in order**; the first candidate present in the user's inventory (local — or Figma inventory for Figma deliverables) is the working choice, marked `[installed]`/`[figma]`.
 3. If a higher-ranked candidate is genuinely better for the brief but absent, recommend it `[needs-install]` (source + license from the row) **and** name the first-available candidate as the working substitute — the user gets both the ideal and the usable-today option.
 4. If NO candidate is available (rare — every class carries a macOS-bundled fallback), fall back to the row's closest sibling class and say so.

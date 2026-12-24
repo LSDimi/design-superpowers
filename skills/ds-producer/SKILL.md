@@ -73,7 +73,7 @@ Cross-squad conflicts: Expand first (create variants to cover both needs), then 
 4. **Modify:** Apply changes following structure and property rules
 5. **Validate:** Run governance checklist
 6. **Test:** Multi-scale + Dark mode + zoom levels
-7. **Document:** Update uSpec documentation
+7. **Document:** Update the docs in the `{{governance.docs.tool}}` format (default: markdown; uSpec specs when `uspec`)
 8. **Demo:** Update Demo area
 9. **Version:** Bump per semver:
    - **Major** — Structure change that triggers override loss on update acceptance
@@ -144,7 +144,7 @@ Publishing is a controlled cascade. Changes propagate upward through dependent a
 4. **Wait:** Hold for the migration window (minimum 1 sprint lead time for Major)
 5. **Migrate:** Move consumers to the replacement and clean up references in related files and patterns
 6. **Re-count:** Measure usage again and show the remaining consumers
-7. **Confirm:** Get explicit confirmation to remove. If usage is nonzero or cannot be measured, do not delete
+7. **Confirm:** Get explicit confirmation to remove. If usage is nonzero or cannot be measured, do not delete. A count that leaves pages, files or repositories uncovered is not a measured zero
 8. **Remove:** Remove the component from the library
 9. **Verify:** Run DS lint (`{{governance.lint.command}}`; show the command and ask first, run only on a yes) across affected files to confirm clean removal
 

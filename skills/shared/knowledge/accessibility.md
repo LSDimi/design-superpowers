@@ -37,7 +37,7 @@
 | Focus not obscured (minimum) | 2.4.11 | A focused component is not entirely hidden by author-created content (AA, WCAG 2.2) | Sticky header or cookie banner covers the focused element |
 | Focus appearance | 2.4.13 | Focus indicator is at least as large as a 2px perimeter of the component and has 3:1 contrast between focused and unfocused states (AAA, WCAG 2.2) | 1px outline only |
 | Pointer gestures | 2.5.1 | Multipoint gestures have single-pointer alternatives | Pinch-only zoom |
-| Target size (minimum) | 2.5.8 | Targets ≥ 24×24px (AA, WCAG 2.2). Exceptions: spacing, equivalent control, inline, user agent default, essential. 44×44px is AAA (2.5.5) | Adjacent icon buttons under 24px |
+| Target size (minimum) | 2.5.8 | Targets ≥ 24×24px (AA, WCAG 2.2). Exceptions: spacing (a 24px circle centred on each undersized target intersects no other target and no other such circle), equivalent control, inline, user agent default, essential. 44×44px is AAA (2.5.5) | Adjacent icon buttons under 24px |
 | Timing adjustable | 2.2.1 | Users can extend or disable time limits | Session timeout with no warning |
 | Pause motion | 2.2.2 | Moving or auto-updating content can be paused | Autoplaying carousel |
 
